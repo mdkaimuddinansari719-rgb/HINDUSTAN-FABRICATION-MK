@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hindustan Fabrication — Smart Business, Quotation & Payroll Pro ERP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; box-sizing: border-box; }
+        body {
+            background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 50%, #fef3c7 100%);
+            color: #0f172a;
+            min-height: 100vh;
+            transition: background 0.3s ease;
+            overflow-x: hidden;
+        }
+        .glass-header { background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .nav-scroll::-webkit-scrollbar { height: 4px; }
+        .nav-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 99px; }
+        .tab-shape-rounded { border-radius: 0.75rem; }
+        .tab-shape-pill { border-radius: 9999px; }
+        .tab-shape-square { border-radius: 0.25rem; }
+        .tab-shape-underline { border-radius: 0.5rem 0.5rem 0 0; border-bottom-width: 3px !important; }
+        .a4-paper-base {
+            width: 210mm; min-height: 297mm; background: #ffffff; color: #0f172a;
+            position: relative; overflow: hidden; margin: 0 auto 20px auto;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25); page-break-after: always;
+        }
+        .a4-layer-content {
+            position: relative; z-index: 5; padding: 15mm 16mm 16mm 16mm; min-height: 297mm;
+            display: flex; flex-direction: column; justify-content: space-between; background: transparent !important;
+        }
+        .id-card-box {
+            width: 86mm; height: 54mm; border-radius: 10px; overflow: hidden; position: relative;
+            background: #ffffff; border: 1.5px solid #1e3a8a; box-shadow: 0 8px 20px rgba(0,0,0,0.14);
+        }
+        @media screen and (max-width: 850px) {
+            .a4-paper-base { width: 100%; min-height: auto; }
+            .a4-layer-content { padding: 16px; min-height: auto; }
+        }
+        @media print {
+            @page { size: A4 portrait; margin: 0; }
+            body * { visibility: hidden; }
+            #print-stage, #print-stage * { visibility: visible; }
+            #print-stage { position: absolute; left: 0; top: 0; width: 100%; background: #ffffff !important; display: block !important; }
+            .a4-paper-base { width: 210mm !important; min-height: 297mm !important; box-shadow: none !important; margin: 0 !important; }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-200 selection:text-blue-950">
+
+    <!-- ==================== UNIFIED BACKEND ROLE-BASED LOGIN PANEL ==================== -->
+    <div id="loginOverlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gradient-to-br from-slate-950 via-blue-950 to-emerald-950 overflow-y-auto transition-all duration-300">
+        <div id="loginCardBox" class="w-full max-w-md bg-white rounded-3xl shadow-2xl border-2 border-amber-400/70 overflow-hidden my-auto transition-all duration-300">
+            <div id="loginCardHeader" class="bg-gradient-to-r from-orange-500 via-emerald-600 to-blue-800 p-5 text-white text-center transition-all duration-300">
+                <div class="w-24 h-20 mx-auto rounded-2xl bg-white p-1.5 border-2 border-amber-200 flex items-center justify-center shadow-lg mb-2 overflow-hidden">
+                    <img id="loginCustomLogoImg" src="" alt="Logo" class="w-full h-full object-contain hidden">
+                    <svg id="loginDefaultLogoSvg" viewBox="0 0 320 230" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <g fill="#071e52">
+                            <path d="M168,14 C184,12 197,25 195,43 C193,56 181,66 168,68 L156,58 L160,26 Z"/>
+                            <rect x="172" y="29" width="13" height="22" rx="3" fill="#ffffff"/>
+                            <path d="M158,32 C136,28 118,40 114,58 C111,72 122,82 135,80 L146,66 L162,62 Z"/>
+                            <line x1="96" y1="98" x2="188" y2="98" stroke="#071e52" stroke-width="4" stroke-linecap="round"/>
+                        </g>
+                        <g stroke="#ff5400" stroke-width="4" stroke-linecap="round">
+                            <line x1="194" y1="95" x2="182" y2="66"/><line x1="197" y1="94" x2="195" y2="54"/><line x1="200" y1="94" x2="210" y2="48"/>
+                            <line x1="203" y1="95" x2="225" y2="58"/><line x1="205" y1="96" x2="236" y2="74"/>
+                        </g>
+                        <circle cx="198" cy="96" r="6" fill="#ffbe0b"/>
+                        <polygon points="72,104 120,104 120,212 94,212 94,126" fill="#0a2463"/>
+                        <polygon points="118,144 162,144 162,166 118,166" fill="#1e40af"/>
+                        <polygon points="162,104 252,104 232,132 232,124 184,124 184,212 162,212" fill="#ff5400"/>
+                        <polygon points="188,146 238,146 224,168 188,168" fill="#ff9e00"/>
+                    </svg>
+                </div>
+                <h1 id="loginCompanyTitle" class="text-xl font-black tracking-tight">HINDUSTAN FABRICATION</h1>
+                <p id="loginCompanySubtitle" class="text-xs font-semibold text-amber-100 mt-0.5">Fabricating Your Imagination • Role-Based Cloud ERP</p>
+            </div>
+
+            <form id="loginForm" class="p-6 space-y-4 text-xs bg-gradient-to-b from-white to-sky-50/70">
+                <div class="text-center">
+                    <span class="px-3.5 py-1 rounded-full bg-blue-100 text-blue-950 border border-blue-200 font-extrabold text-[11px]">
+                        🔐 Backend Encrypted Login (Owner • Admin • Manager • Supervisor • Client • Staff)
+                    </span>
+                </div>
+                <div>
+                    <label class="block font-extrabold text-slate-700 mb-1">Role User ID *</label>
+                    <input type="text" id="loginUserId" required autocomplete="username" placeholder="e.g. OWR-HF-1 / HF-Admin-01 / HF-STTAF-001" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 font-black text-sm bg-white">
+                </div>
+                <div>
+                    <label class="block font-extrabold text-slate-700 mb-1">Password (Default = Registered Mobile No.) *</label>
+                    <div class="relative">
+                        <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Enter Password" class="w-full px-3.5 py-2.5 pr-16 rounded-xl border-2 border-slate-300 font-black text-sm bg-white">
+                        <button type="button" id="btnToggleLoginPwd" class="absolute right-2.5 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-extrabold text-[10px]">Show</button>
+                    </div>
+                </div>
+                <div id="loginErrorMsg" class="hidden p-2.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-700 font-extrabold text-center"></div>
+                <button type="submit" id="btnLoginSubmit" class="w-full py-3 rounded-xl bg-gradient-to-r from-orange-500 via-emerald-600 to-blue-800 text-white font-black text-sm shadow-lg">
+                    🔓 Verify on Server & Open Dashboard
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== PROTECTED APPLICATION SHELL ==================== -->
+    <div id="appShell" class="hidden">
+        <div id="maintenanceBanner" class="hidden bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 text-xs font-extrabold text-center py-2 px-4 shadow-sm">
+            ⚠️ <span id="maintenanceBannerText">System Maintenance Mode Active</span>
+        </div>
+
+        <header class="glass-header sticky top-0 z-30 border-b border-slate-200 shadow-sm">
+            <div class="h-1.5 w-full bg-gradient-to-r from-orange-500 via-emerald-500 to-blue-700"></div>
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-11 rounded-2xl bg-white flex items-center justify-center shadow-md overflow-hidden shrink-0 border-2 border-amber-300 p-0.5">
+                        <img id="hdrLogoImg" src="" alt="HF" class="w-full h-full object-contain hidden">
+                        <span id="hdrLogoFallback" class="font-black text-blue-950 text-sm">HF</span>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h1 id="hdrCompanyName" class="text-base sm:text-lg font-black text-slate-900">HINDUSTAN FABRICATION</h1>
+                            <span id="activeRoleBadge" class="px-2.5 py-0.5 rounded-full bg-indigo-900 text-amber-300 text-[10px] font-black uppercase">ROLE</span>
+                            <span id="dbModeBadge" class="px-2 py-0.5 rounded-full bg-emerald-700 text-white text-[10px] font-extrabold">CLOUD DB</span>
+                        </div>
+                        <p id="hdrCompanySub" class="text-[11px] font-semibold text-slate-600 truncate max-w-[260px] sm:max-w-2xl">Industrial Shed, Gate, Grill & Heavy Steel Fabrication Works</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 ml-auto">
+                    <div class="text-right hidden sm:block bg-slate-900 text-white px-3 py-1 rounded-xl">
+                        <div id="liveClockTime" class="text-xs font-black text-amber-400 font-mono">00:00:00 AM</div>
+                        <div id="liveClockDate" class="text-[9px] text-sky-200">Date</div>
+                    </div>
+                    <button type="button" id="btnForceCloudSync" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">🔄 Sync</button>
+                    <button type="button" id="btnQuickDashboard" class="px-3 py-2 rounded-xl bg-blue-700 text-white text-xs font-extrabold">🏠 Dashboard</button>
+                    <button type="button" id="btnLogout" class="px-3 py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold">🔒 Logout</button>
+                </div>
+            </div>
+            <nav id="mainNavWrapper" class="border-t border-slate-200 bg-white/95">
+                <div id="mainNavContainer" class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-1.5 overflow-x-auto nav-scroll"></div>
+            </nav>
+        </header>
+
+        <main id="mainAppContainer" class="max-w-7xl mx-auto px-3 sm:px-6 py-5 space-y-6">
+            <!-- 0. DASHBOARD -->
+            <section id="view-dashboard" class="app-view space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-orange-600 via-blue-900 to-emerald-800 text-white p-5 rounded-3xl shadow-lg">
+                    <div>
+                        <span id="dashRoleWelcome" class="px-2.5 py-1 rounded-full bg-white/20 text-amber-200 text-[10px] font-extrabold uppercase">Welcome</span>
+                        <h2 class="text-xl font-black mt-1">All-in-One Business & Workshop Dashboard</h2>
+                        <p class="text-xs text-sky-100 mt-0.5">Live Attendance, Staff KYC, Payroll, Quotations, Tax Invoices & Expenses</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" id="dashPrintPayrollBtn" class="px-3.5 py-2 rounded-xl bg-emerald-400 text-slate-950 text-xs font-black">🖨️ Print Payroll A4</button>
+                        <button type="button" id="dashPrintExpenseBtn" class="px-3.5 py-2 rounded-xl bg-amber-300 text-slate-950 text-xs font-black">🖨️ Print Expenses A4</button>
+                    </div>
+                </div>
+                <div id="dashKpiGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+                <div class="bg-white/95 rounded-3xl border border-slate-200 p-4 space-y-3">
+                    <h3 class="text-sm font-black text-slate-900 uppercase">🚀 Assigned Modules Quick-Launch Hub</h3>
+                    <div id="dashModulesGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+                    <div class="bg-white/95 rounded-2xl border border-emerald-200 p-4 space-y-2">
+                        <h3 class="text-sm font-black text-emerald-950">📐 Recent Quotations</h3>
+                        <div id="dashRecentQuotes" class="space-y-1.5"></div>
+                    </div>
+                    <div class="bg-white/95 rounded-2xl border border-blue-200 p-4 space-y-2">
+                        <h3 class="text-sm font-black text-blue-950">🧾 Recent Tax Invoices</h3>
+                        <div id="dashRecentInvoices" class="space-y-1.5"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 1. ATTENDANCE & EMPLOYEE SLIPS -->
+            <section id="view-attendance" class="app-view hidden space-y-4 text-xs">
+                <div class="bg-white/95 rounded-2xl border p-4 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-base font-black text-slate-900">📅 Daily Attendance & Overtime (Shift 09:00 – 18:30 • OT after Out Time)</h2>
+                        <p class="text-slate-500">1-Click P / HD / A + Employee-wise Attendance Slip</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <input type="date" id="attDateInput" class="px-3 py-2 rounded-xl border font-bold bg-slate-50">
+                        <button type="button" id="btnPunchAllIn" class="px-3 py-2 rounded-xl bg-sky-700 text-white font-extrabold">⏱️ Punch All In</button>
+                        <button type="button" id="btnMarkAllPresent" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white font-extrabold">✅ Mark All Present</button>
+                        <button type="button" id="btnPrintDailyAtt" class="px-3.5 py-2 rounded-xl bg-blue-900 text-white font-extrabold">🖨️ Print Sheet</button>
+                    </div>
+                </div>
+                <div id="attDailyStats" class="grid grid-cols-2 sm:grid-cols-5 gap-3"></div>
+                <div class="bg-white/95 rounded-2xl border overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead><tr class="bg-slate-900 text-white text-[11px] uppercase"><th class="p-3">Staff / ID</th><th class="p-3">Live Punch In/Out</th><th class="p-3">Status</th><th class="p-3">In</th><th class="p-3">Out</th><th class="p-3">OT (H:M:S)</th><th class="p-3 text-right">Today Earning</th><th class="p-3 text-center">Slip</th></tr></thead>
+                            <tbody id="attTableBody" class="divide-y"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. STAFF & KYC + HR ACTIONS -->
+            <section id="view-staff" class="app-view hidden space-y-4 text-xs">
+                <div class="bg-white/95 rounded-2xl border p-4 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-base font-black text-slate-900">👷 Staff Directory, Full KYC, QR ID & HR Lifecycle</h2>
+                        <p class="text-slate-500">Register Workers (HF-STTAF-001...) + Promotion, Demotion, Leave, Resignation & Fire Actions</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <input type="text" id="staffSearchInput" placeholder="🔍 Search worker..." class="px-3 py-2 rounded-xl border font-semibold w-48">
+                        <button type="button" id="btnOpenAddEmp" class="px-4 py-2 rounded-xl bg-blue-900 text-white font-black">+ Add New Worker</button>
+                    </div>
+                </div>
+                <div id="staffCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                <div class="bg-white/95 rounded-2xl border p-4 space-y-2">
+                    <h3 class="text-sm font-black text-slate-900">📜 HR Lifecycle History (Promotion / Demotion / Leave / Resignation / Fire)</h3>
+                    <div id="hrHistoryList" class="divide-y"></div>
+                </div>
+            </section>
+
+            <!-- 3. CLIENTS DIRECTORY & DIRECT QUOTATION / INVOICE -->
+            <section id="view-clients" class="app-view hidden space-y-4 text-xs">
+                <form id="clientAddForm" class="bg-white/95 rounded-2xl border border-teal-200 p-4 space-y-3">
+                    <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-2">
+                        <div>
+                            <h2 class="text-base font-black text-teal-950">🤝 Client Directory, Portal Login & Direct Quotation/Invoice</h2>
+                            <p class="text-slate-500">Add Client (Auto ID HF-CLT-001 + Mobile No. Password) & create Direct Quotation or Tax Invoice</p>
+                        </div>
+                        <button type="submit" class="px-4 py-2 rounded-xl bg-teal-700 text-white font-black">+ Save New Client</button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
+                        <input type="text" id="clCustomId" placeholder="HF-CLT-001" required class="px-3 py-2 rounded-xl border font-mono font-bold uppercase">
+                        <input type="text" id="clName" placeholder="Client / Company Name *" required class="px-3 py-2 rounded-xl border font-bold">
+                        <input type="text" id="clMobile" placeholder="Mobile No. (Login Pwd) *" required class="px-3 py-2 rounded-xl border font-bold">
+                        <input type="text" id="clGstin" placeholder="GSTIN (Optional)" class="px-3 py-2 rounded-xl border font-bold uppercase">
+                        <input type="text" id="clAddress" placeholder="Site / Billing Address" class="px-3 py-2 rounded-xl border font-semibold">
+                    </div>
+                </form>
+                <div id="clientsCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </section>
+
+            <!-- 4. PAYROLL & ADVANCE LEDGER -->
+            <section id="view-payroll" class="app-view hidden space-y-4 text-xs">
+                <div class="bg-white/95 rounded-2xl border p-4 flex flex-wrap justify-between items-center gap-2">
+                    <h2 class="text-base font-black text-slate-900">💰 Monthly Payroll, Kharchi/Advance & Salary Slips</h2>
+                    <div class="flex gap-2">
+                        <input type="month" id="payrollMonthInput" class="px-3 py-2 rounded-xl border font-bold bg-slate-50">
+                        <button type="button" id="btnPrintAllPayrollA4" class="px-4 py-2 rounded-xl bg-blue-900 text-white font-extrabold">🖨️ Print Payroll A4</button>
+                    </div>
+                </div>
+                <form id="advanceEntryForm" class="bg-amber-50 rounded-2xl border border-amber-200 p-4 grid grid-cols-1 sm:grid-cols-6 gap-2">
+                    <select id="advEmpSelect" required class="px-3 py-2 rounded-xl border font-bold bg-white"></select>
+                    <input type="date" id="advDateInput" required class="px-3 py-2 rounded-xl border font-bold bg-white">
+                    <select id="advTypeSelect" class="px-3 py-2 rounded-xl border font-bold bg-white">
+                        <option value="Advance">Advance / Kharchi (-)</option>
+                        <option value="Salary Paid">Salary Paid (-)</option>
+                        <option value="Bonus">Bonus (+)</option>
+                    </select>
+                    <input type="number" id="advAmountInput" placeholder="₹ Amount" min="1" required class="px-3 py-2 rounded-xl border font-bold bg-white">
+                    <input type="text" id="advNoteInput" placeholder="Remark" class="px-3 py-2 rounded-xl border bg-white">
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-black">Save Entry</button>
+                </form>
+                <div class="bg-white/95 rounded-2xl border overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <thead><tr class="bg-indigo-950 text-white text-[11px] uppercase"><th class="p-3">Employee</th><th class="p-3">Days (P/HD)</th><th class="p-3">OT</th><th class="p-3 text-right">Gross</th><th class="p-3 text-right">Advance</th><th class="p-3 text-right">Net Payable</th><th class="p-3 text-center">Slip</th></tr></thead>
+                        <tbody id="payrollTableBody" class="divide-y"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 4. A4 REPORTS & QR ID CARDS -->
+            <section id="view-reports" class="app-view hidden space-y-4 text-xs">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-white rounded-2xl border p-4 space-y-3">
+                        <h3 class="text-sm font-black">📊 Monthly Payroll Summary A4</h3>
+                        <input type="month" id="repAllMonthInput" class="w-full px-3 py-2 rounded-xl border font-bold">
+                        <button type="button" id="btnGenAllEmpReport" class="w-full py-2.5 rounded-xl bg-blue-900 text-white font-extrabold">🖨️ Print Payroll A4</button>
+                    </div>
+                    <div class="bg-white rounded-2xl border p-4 space-y-3">
+                        <h3 class="text-sm font-black">🧾 Employee Attendance Slip (Date Range)</h3>
+                        <select id="repSingleEmpSelect" class="w-full px-3 py-2 rounded-xl border font-bold"></select>
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="date" id="repFromDate" class="px-2 py-2 rounded-xl border font-bold">
+                            <input type="date" id="repToDate" class="px-2 py-2 rounded-xl border font-bold">
+                        </div>
+                        <button type="button" id="btnGenSingleEmpReport" class="w-full py-2.5 rounded-xl bg-emerald-700 text-white font-extrabold">🖨️ Print Attendance Slip</button>
+                    </div>
+                    <div class="bg-white rounded-2xl border p-4 space-y-3">
+                        <h3 class="text-sm font-black">🪪 Official Staff QR ID Card</h3>
+                        <select id="repIdCardEmpSelect" class="w-full px-3 py-2 rounded-xl border font-bold"></select>
+                        <button type="button" id="btnGenIdCard" class="w-full py-2.5 rounded-xl bg-amber-500 text-slate-950 font-black">🪪 Print Staff ID Card</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. BUSINESS PROFILE & BACKUP -->
+            <section id="view-business" class="app-view hidden space-y-4 text-xs">
+                <form id="businessProfileForm" class="bg-white/95 rounded-2xl border p-5 space-y-4">
+                    <div class="flex justify-between items-center border-b pb-3">
+                        <h2 class="text-base font-black text-slate-900">🏢 Company Profile, GSTIN, Logo & Signature</h2>
+                        <button type="submit" class="px-4 py-2 rounded-xl bg-blue-900 text-white font-black">💾 Save Profile</button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <input type="text" id="bizNameInput" placeholder="Company Name" required class="px-3 py-2 rounded-xl border font-bold">
+                        <input type="text" id="bizTaglineInput" placeholder="Tagline" class="px-3 py-2 rounded-xl border font-semibold">
+                        <input type="text" id="bizMobileInput" placeholder="Mobile" class="px-3 py-2 rounded-xl border font-bold">
+                        <input type="email" id="bizEmailInput" placeholder="Email" class="px-3 py-2 rounded-xl border font-bold">
+                        <input type="text" id="bizGstinInput" placeholder="GSTIN" class="px-3 py-2 rounded-xl border font-bold uppercase">
+                        <input type="text" id="bizWebsiteInput" placeholder="Website" class="px-3 py-2 rounded-xl border font-semibold">
+                        <input type="text" id="bizAddressInput" placeholder="Full Address" class="sm:col-span-2 px-3 py-2 rounded-xl border font-semibold">
+                        <input type="text" id="bizBankInput" placeholder="Bank & UPI Details" class="sm:col-span-2 px-3 py-2 rounded-xl border font-semibold">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t">
+                        <div class="flex items-center gap-3">
+                            <img id="bizLogoPreview" src="" class="w-14 h-14 rounded-xl object-contain border bg-white hidden">
+                            <label class="px-3 py-2 rounded-xl bg-blue-900 text-white font-bold cursor-pointer">📤 Upload Company Logo<input type="file" id="bizLogoFile" accept="image/*" class="hidden"></label>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <img id="bizSignPreview" src="" class="h-14 max-w-[140px] object-contain border bg-white hidden">
+                            <label class="px-3 py-2 rounded-xl bg-indigo-700 text-white font-bold cursor-pointer">✍️ Upload Signature<input type="file" id="bizSignFile" accept="image/*" class="hidden"></label>
+                        </div>
+                    </div>
+                </form>
+            </section>
+
+            <!-- 6. QUOTATIONS -->
+            <section id="view-quotations" class="app-view hidden space-y-4 text-xs">
+                <form id="quotationForm" class="bg-white/95 rounded-2xl border border-emerald-200 p-4 space-y-3">
+                    <div class="flex justify-between items-center">
+                        <h2 class="text-base font-black text-emerald-950">📐 Fabrication Quotations & Estimates (Standard & Custom)</h2>
+                        <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-700 text-white font-black">💾 Save Quotation</button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
+                        <input type="text" id="qCustomNo" placeholder="QT-2026-001" required class="px-3 py-2 rounded-xl border font-mono font-bold">
+                        <select id="qClientSelect" class="px-3 py-2 rounded-xl border font-bold bg-white"><option value="">-- Select Registered Client (Optional) --</option></select>
+                        <input type="text" id="qClientName" placeholder="Client Name *" required class="px-3 py-2 rounded-xl border font-bold">
+                        <input type="text" id="qClientMobile" placeholder="Client Mobile" class="px-3 py-2 rounded-xl border font-bold">
+                        <input type="date" id="qDate" required class="px-3 py-2 rounded-xl border font-bold">
+                        <select id="qType" class="px-3 py-2 rounded-xl border font-bold bg-emerald-50">
+                            <option value="Standard">Standard Quotation</option>
+                            <option value="Custom">Custom Quotation</option>
+                        </select>
+                        <input type="text" id="qSubject" placeholder="Work Subject *" required class="sm:col-span-3 px-3 py-2 rounded-xl border font-bold">
+                        <input type="number" id="qTotalAmount" placeholder="Grand Total ₹ *" required min="1" class="px-3 py-2 rounded-xl border font-extrabold text-emerald-800">
+                    </div>
+                </form>
+                <div id="quotesListBox" class="bg-white/95 rounded-2xl border p-4 space-y-2"></div>
+            </section>
+
+            <!-- 7. TAX INVOICES -->
+            <section id="view-invoices" class="app-view hidden space-y-4 text-xs">
+                <form id="invoiceForm" class="bg-white/95 rounded-2xl border border-amber-200 p-4 space-y-3">
+                    <div class="flex justify-between items-center">
+                        <h2 class="text-base font-black text-blue-950">🧾 Tax Invoices, Custom Bills & Payment/Advance Ledger</h2>
+                        <button type="submit" class="px-4 py-2 rounded-xl bg-blue-950 text-amber-300 font-black">💾 Save Tax Invoice</button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-6 gap-2">
+                        <input type="text" id="iCustomNo" placeholder="INV-2026-001" required class="px-3 py-2 rounded-xl border font-mono font-bold">
+                        <select id="iClientSelect" class="px-3 py-2 rounded-xl border font-bold bg-white"><option value="">-- Select Client --</option></select>
+                        <input type="text" id="iClientName" placeholder="Customer Name *" required class="px-3 py-2 rounded-xl border font-bold">
+                        <input type="date" id="iDate" required class="px-3 py-2 rounded-xl border font-bold">
+                        <input type="number" id="iTotalAmount" placeholder="Total Bill ₹ *" required min="1" class="px-3 py-2 rounded-xl border font-extrabold">
+                        <input type="number" id="iPaidAmount" placeholder="Advance / Paid ₹" value="0" min="0" class="px-3 py-2 rounded-xl border font-extrabold text-emerald-700">
+                    </div>
+                </form>
+                <div id="invoicesListBox" class="bg-white/95 rounded-2xl border p-4 space-y-2"></div>
+            </section>
+
+            <!-- 8. WORKSHOP EXPENSES + BILL UPLOAD -->
+            <section id="view-expenses" class="app-view hidden space-y-4 text-xs">
+                <form id="expenseForm" class="bg-white/95 rounded-2xl border border-rose-200 p-4 space-y-3">
+                    <div class="flex justify-between items-center">
+                        <h2 class="text-base font-black text-rose-950">💸 Workshop & Site Expenses Ledger</h2>
+                        <button type="button" id="btnPrintExpenseReport" class="px-4 py-2 rounded-xl bg-rose-700 text-white font-extrabold">🖨️ Print Expense A4</button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-6 gap-2 items-center">
+                        <input type="date" id="expDate" required class="px-3 py-2 rounded-xl border font-bold">
+                        <select id="expCategory" class="px-3 py-2 rounded-xl border font-bold bg-white">
+                            <option value="Raw Material / Steel">Raw Material / Steel</option>
+                            <option value="Welding & Gas">Welding & Gas</option>
+                            <option value="Transport / Freight">Transport / Freight</option>
+                            <option value="Electricity & Rent">Electricity & Rent</option>
+                            <option value="Tea & Petty Cash">Tea & Petty Cash</option>
+                        </select>
+                        <input type="text" id="expTitle" placeholder="Description *" required class="px-3 py-2 rounded-xl border font-bold">
+                        <label class="px-3 py-2 rounded-xl border border-dashed border-rose-400 bg-rose-50 text-rose-900 font-extrabold text-center cursor-pointer">
+                            <span id="expBillLabel">📎 Upload Bill</span>
+                            <input type="file" id="expBillFile" accept="image/*" class="hidden">
+                        </label>
+                        <input type="number" id="expAmount" placeholder="₹ Amount *" required min="1" class="px-3 py-2 rounded-xl border font-extrabold text-rose-700">
+                        <button type="submit" class="px-4 py-2 rounded-xl bg-rose-700 text-white font-black">Save</button>
+                    </div>
+                </form>
+                <div id="expensesListBox" class="bg-white/95 rounded-2xl border p-4 space-y-2"></div>
+            </section>
+
+            <!-- 9. SETTINGS (ADMIN & OWNER STUDIO) -->
+            <section id="view-settings" class="app-view hidden space-y-5 text-xs">
+                <!-- LOGIN PANEL BRANDING & 50 PANEL DESIGNS STUDIO -->
+                <div class="bg-white/95 rounded-2xl border border-amber-300 p-4 shadow-xs space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+                        <div>
+                            <h3 class="text-sm font-black text-slate-900">🎨 Login Panel Logo, Shape, Colour & 50 Panel Designs Studio</h3>
+                            <p class="text-[11px] text-slate-500">Upload custom Login Logo, customize card shape/colors, and choose from 50 ready-made Login Panel themes</p>
+                        </div>
+                        <button type="button" id="btnSaveLoginDesign" class="px-4 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-blue-800 text-white font-black">💾 Save Login Panel Design</button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <div class="space-y-2">
+                            <label class="block font-extrabold text-slate-700">🖼️ Upload Login Panel Logo</label>
+                            <div class="flex items-center gap-2.5">
+                                <img id="settingsLoginLogoPreview" src="" alt="Logo" class="w-14 h-12 rounded-xl object-contain bg-white border border-slate-300 p-1 hidden">
+                                <div class="space-y-1">
+                                    <label class="inline-block px-3 py-1.5 rounded-lg bg-blue-900 text-white font-bold cursor-pointer">📤 Choose Logo<input type="file" id="loginLogoUploadFile" accept="image/*" class="hidden"></label>
+                                    <button type="button" id="btnResetLoginLogo" class="block text-[10px] font-bold text-rose-600 hover:underline">Reset Default Logo</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="block font-extrabold text-slate-700">📐 Login Card Shape & Title</label>
+                            <select id="loginCardShapeSelect" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold bg-white">
+                                <option value="rounded-3xl">Classic Soft Rounded (3XL)</option>
+                                <option value="rounded-none border-4">Sharp Industrial Box</option>
+                                <option value="rounded-tl-[48px] rounded-br-[48px] rounded-tr-xl rounded-bl-xl">Architectural Diagonal Leaf</option>
+                                <option value="rounded-[44px]">Capsule Super-Curve</option>
+                                <option value="rounded-2xl border-t-8">Top Accent Ledger Card</option>
+                            </select>
+                            <input type="text" id="loginCustomTitleInput" placeholder="Login Title" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-bold bg-white">
+                            <input type="text" id="loginCustomSubInput" placeholder="Login Subtitle" class="w-full px-3 py-1.5 rounded-xl border border-slate-300 font-semibold bg-white">
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="block font-extrabold text-slate-700">🎨 Header & Button Gradient Colors</label>
+                            <div class="flex gap-2">
+                                <input type="color" id="loginColor1Input" value="#f97316" class="flex-1 h-9 rounded-lg border border-slate-300 cursor-pointer">
+                                <input type="color" id="loginColor2Input" value="#059669" class="flex-1 h-9 rounded-lg border border-slate-300 cursor-pointer">
+                                <input type="color" id="loginColor3Input" value="#1e40af" class="flex-1 h-9 rounded-lg border border-slate-300 cursor-pointer">
+                            </div>
+                            <div id="activeLoginThemeBadge" class="text-[11px] font-black text-blue-900 bg-blue-100 px-2.5 py-1 rounded-lg text-center">Active: #1 HF Tricolor Welder</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="font-extrabold text-slate-700 mb-2">✨ 50 Built-in Login Panel Designs (Click any card to preview live):</div>
+                        <div id="login50DesignsGrid" class="grid grid-cols-2 sm:grid-cols-5 md:grid-cols-10 gap-2 max-h-56 overflow-y-auto p-2 rounded-xl bg-slate-50 border border-slate-200"></div>
+                    </div>
+                </div>
+
+                <!-- ADMIN ROLE-BASED MODULE ADD / REMOVE PERMISSION STUDIO -->
+                <div class="bg-white/95 rounded-2xl border border-emerald-300 p-4 space-y-3">
+                    <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-2">
+                        <div>
+                            <h3 class="text-sm font-black text-emerald-950">🛡️ Role-Based Dashboard Module Permission (Add / Remove Modules by Role)</h3>
+                            <p class="text-[11px] text-slate-500">Select a Role (Owner, Admin, Manager, Supervisor, Client, Employee) and tick/untick modules to Add or Remove from their Dashboard & Menu</p>
+                        </div>
+                        <button type="button" id="btnSaveRoleMatrix" class="px-4 py-2 rounded-xl bg-emerald-700 text-white font-black">💾 Save Role Permissions</button>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <label class="font-extrabold text-slate-700">Choose Role:</label>
+                        <select id="roleMatrixSelect" class="px-3.5 py-2 rounded-xl border-2 border-emerald-400 font-black bg-emerald-50">
+                            <option value="Owner">👑 Owner (OWR-HF-1)</option>
+                            <option value="Admin">🛡️ Admin (HF-Admin-01)</option>
+                            <option value="Manager">📋 Manager (HF-MAG-01)</option>
+                            <option value="Supervisor">👷 Supervisor (HF-SUP-01)</option>
+                            <option value="Client">🤝 Client (HF-CLT-001)</option>
+                            <option value="Employee">🪪 Employee (HF-STTAF-001)</option>
+                        </select>
+                        <span class="text-[11px] font-bold text-slate-500">Tick = Add Module • Untick = Remove Module</span>
+                    </div>
+                    <div id="roleMatrixCheckboxes" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 bg-slate-50 p-3 rounded-xl border font-bold text-slate-800"></div>
+                </div>
+
+                <!-- BACKEND ROLE-BASED USERS & MODULE ASSIGNMENT -->
+                <div class="bg-white/95 rounded-2xl border border-indigo-200 p-4 space-y-3">
+                    <div class="flex flex-wrap justify-between items-center gap-2">
+                        <div>
+                            <h3 class="text-sm font-black text-indigo-950">👥 Role-Based Users, Backend Password & Dashboard Module Assignment</h3>
+                            <p class="text-[11px] text-slate-500">All passwords are encrypted & verified on Backend (`app.py`). Default password = Registered Mobile No.</p>
+                        </div>
+                        <button type="button" id="btnAutoGenRoleUser" class="px-3 py-1.5 rounded-xl bg-indigo-100 text-indigo-950 font-extrabold">⚡ Auto-Generate Role ID</button>
+                    </div>
+                    <form id="roleUserForm" class="space-y-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-6 gap-2">
+                            <select id="ruRole" class="px-3 py-2 rounded-xl border font-bold bg-white">
+                                <option value="Admin">Admin (HF-Admin-01)</option>
+                                <option value="Manager">Manager (HF-MAG-01)</option>
+                                <option value="Supervisor">Supervisor (HF-SUP-01)</option>
+                                <option value="Client">Client (HF-CLT-001)</option>
+                                <option value="Employee">Employee (HF-STTAF-001)</option>
+                            </select>
+                            <input type="text" id="ruUserId" required placeholder="User ID" class="px-3 py-2 rounded-xl border font-mono font-bold">
+                            <input type="text" id="ruName" required placeholder="Full Name" class="px-3 py-2 rounded-xl border font-bold">
+                            <input type="text" id="ruMobile" required placeholder="Mobile No (Default Pwd)" class="px-3 py-2 rounded-xl border font-bold">
+                            <input type="text" id="ruPassword" placeholder="New Password (Optional)" class="px-3 py-2 rounded-xl border font-bold">
+                            <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-800 text-white font-black">Save User</button>
+                        </div>
+                        <div id="ruModuleCheckboxes" class="flex flex-wrap gap-3 bg-slate-50 p-2.5 rounded-xl border font-bold text-slate-700"></div>
+                    </form>
+                    <div id="roleUsersList" class="divide-y"></div>
+                </div>
+
+                <!-- SITE MAINTENANCE & CUSTOM MODULE STUDIO -->
+                <div class="bg-white/95 rounded-2xl border p-4 space-y-3">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-sm font-black text-slate-900">🛠️ Site Web Maintenance & Custom Module Builder</h3>
+                        <button type="button" id="btnSaveMaint" class="px-3.5 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-black">Save Maintenance</button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+                        <label class="flex items-center gap-2 font-bold"><input type="checkbox" id="maintEnabledCheck"> Enable Site Maintenance Banner</label>
+                        <input type="text" id="maintMsgInput" placeholder="Maintenance notice message..." class="px-3 py-1.5 rounded-xl border font-semibold">
+                    </div>
+                    <div class="pt-3 border-t space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="font-black text-indigo-950">🧩 Custom Modules Studio (Synced with Central DB)</span>
+                            <button type="button" id="btnAddCustomModule" class="px-3 py-1.5 rounded-xl bg-blue-900 text-white font-extrabold">+ Add Custom Module</button>
+                        </div>
+                        <div id="customModulesBuilderList" class="space-y-2"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL: ADD / EDIT WORKER -->
+    <div id="employeeModal" class="fixed inset-0 z-50 hidden bg-slate-950/65 flex items-center justify-center p-3">
+        <div class="bg-white rounded-3xl border max-w-2xl w-full p-5 shadow-2xl space-y-3 text-xs max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b pb-2">
+                <h3 id="empModalTitle" class="text-base font-black">👷 Worker Registration & Full KYC</h3>
+                <button type="button" id="btnCloseEmpModal" class="w-8 h-8 rounded-full bg-slate-100 font-black">✕</button>
+            </div>
+            <form id="employeeForm" class="space-y-3">
+                <input type="hidden" id="empEditOrigId" value="">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div><label class="block font-bold mb-1">Staff ID *</label><input type="text" id="empCustomIdInput" required class="w-full px-3 py-2 rounded-xl border font-mono font-black uppercase"></div>
+                    <div><label class="block font-bold mb-1">Full Name *</label><input type="text" id="empNameInput" required class="w-full px-3 py-2 rounded-xl border font-bold"></div>
+                    <div><label class="block font-bold mb-1">Mobile No. (Login Pwd) *</label><input type="text" id="empMobileInput" required class="w-full px-3 py-2 rounded-xl border font-bold"></div>
+                    <div><label class="block font-bold mb-1">Trade / Role *</label><input type="text" id="empRoleInput" required class="w-full px-3 py-2 rounded-xl border font-bold"></div>
+                    <div><label class="block font-bold mb-1">Daily Wage (₹) *</label><input type="number" id="empWageInput" required min="100" value="700" class="w-full px-3 py-2 rounded-xl border font-bold"></div>
+                    <div><label class="block font-bold mb-1">Blood Group</label><input type="text" id="empBloodInput" class="w-full px-3 py-2 rounded-xl border font-bold uppercase"></div>
+                    <div><label class="block font-bold mb-1">Aadhaar No.</label><input type="text" id="empAadhaarInput" class="w-full px-3 py-2 rounded-xl border font-bold"></div>
+                    <div><label class="block font-bold mb-1">Bank / UPI</label><input type="text" id="empBankInput" class="w-full px-3 py-2 rounded-xl border font-bold"></div>
+                    <div><label class="block font-bold mb-1">Worker Photo</label><input type="file" id="empPhotoFile" accept="image/*" class="w-full text-[11px]"></div>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" id="btnCancelEmpModal" class="px-4 py-2 rounded-xl bg-slate-100 font-bold">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-blue-900 text-white font-black">💾 Save Worker</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: HR ACTION (PROMOTION / DEMOTION / LEAVE / RESIGNATION / FIRE) -->
+    <div id="hrActionModal" class="fixed inset-0 z-50 hidden bg-slate-950/65 flex items-center justify-center p-3">
+        <div class="bg-white rounded-3xl border max-w-md w-full p-5 shadow-2xl space-y-3 text-xs">
+            <div class="flex justify-between items-center border-b pb-2">
+                <h3 id="hrModalTitle" class="text-base font-black text-slate-900">⚡ HR Lifecycle Action</h3>
+                <button type="button" onclick="document.getElementById('hrActionModal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-slate-100 font-black">✕</button>
+            </div>
+            <form id="hrActionForm" class="space-y-3">
+                <input type="hidden" id="hrEmpId" value="">
+                <div>
+                    <label class="block font-bold mb-1">Action Type *</label>
+                    <select id="hrActionType" class="w-full px-3 py-2 rounded-xl border font-extrabold bg-white">
+                        <option value="Promotion">📈 Promotion (Post / Wage Increase)</option>
+                        <option value="Demotion">📉 Demotion (Post / Wage Revision)</option>
+                        <option value="Leave">🏖️ Leave (Chhutti)</option>
+                        <option value="Resignation">📄 Resignation (Isteefa)</option>
+                        <option value="Fire">🚫 Fire / Termination</option>
+                        <option value="Rejoin">✅ Rejoin / Activate Staff</option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div><label class="block font-bold mb-1">New Post / Role</label><input type="text" id="hrNewRole" class="w-full px-3 py-2 rounded-xl border font-bold"></div>
+                    <div><label class="block font-bold mb-1">New Daily Wage (₹)</label><input type="number" id="hrNewWage" class="w-full px-3 py-2 rounded-xl border font-bold"></div>
+                    <div><label class="block font-bold mb-1">Effective / From Date</label><input type="date" id="hrFromDate" class="w-full px-3 py-2 rounded-xl border font-bold"></div>
+                    <div><label class="block font-bold mb-1">To Date (For Leave)</label><input type="date" id="hrToDate" class="w-full px-3 py-2 rounded-xl border font-bold"></div>
+                </div>
+                <div><label class="block font-bold mb-1">Reason / Order Note</label><input type="text" id="hrReason" placeholder="Official remark..." class="w-full px-3 py-2 rounded-xl border"></div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-800 text-white font-black">Save HR Action on Server</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: PRINT STUDIO -->
+    <div id="printPreviewModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 flex flex-col">
+        <div class="bg-slate-900 text-white px-4 py-3 flex justify-between items-center no-print">
+            <h3 id="printPreviewTitle" class="text-sm font-extrabold">A4 Document Preview</h3>
+            <div class="flex gap-2">
+                <button type="button" id="btnModalDirectPrint" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-black">🖨️ Print / Save PDF</button>
+                <button type="button" onclick="document.getElementById('printPreviewModal').classList.add('hidden')" class="px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold">✕ Close</button>
+            </div>
+        </div>
+        <div id="printModalBody" class="flex-1 overflow-y-auto p-4 bg-slate-700"></div>
+    </div>
+
+    <div id="toastBox" class="fixed bottom-4 right-4 z-50 hidden max-w-xs bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl text-xs font-bold"></div>
+    <div id="print-stage" class="hidden"></div>
+
+    <script>
+    const API_BASE_URL = window.HF_API_BASE_URL || "";
+
+    const LOGIN_50_DESIGNS = (() => {
+        const basePalettes = [
+            ['HF Tricolor Welder', 'linear-gradient(135deg,#020617,#1e3a8a,#064e3b)', 'linear-gradient(90deg,#f97316,#059669,#1e40af)', '#f97316', '#059669', '#1e40af', 'rounded-3xl'],
+            ['Royal Gold Steel', 'linear-gradient(135deg,#090d16,#1e293b,#451a03)', 'linear-gradient(90deg,#1e293b,#b45309,#f59e0b)', '#1e293b', '#b45309', '#f59e0b', 'rounded-none border-4'],
+            ['Emerald Workshop', 'linear-gradient(135deg,#022c22,#065f46,#0f172a)', 'linear-gradient(90deg,#065f46,#10b981,#047857)', '#065f46', '#10b981', '#047857', 'rounded-3xl'],
+            ['Cyber Neon Blue', 'linear-gradient(135deg,#020617,#0f172a,#1d4ed8)', 'linear-gradient(90deg,#0284c7,#2563eb,#4f46e5)', '#0284c7', '#2563eb', '#4f46e5', 'rounded-[44px]'],
+            ['Crimson Forge', 'linear-gradient(135deg,#1f050b,#4c0519,#0f172a)', 'linear-gradient(90deg,#881337,#e11d48,#f97316)', '#881337', '#e11d48', '#f97316', 'rounded-tl-[48px] rounded-br-[48px] rounded-tr-xl rounded-bl-xl'],
+            ['Saffron Sunrise', 'linear-gradient(135deg,#431407,#7c2d12,#1e3a8a)', 'linear-gradient(90deg,#ea580c,#f59e0b,#eab308)', '#ea580c', '#f59e0b', '#eab308', 'rounded-3xl'],
+            ['Midnight Violet', 'linear-gradient(135deg,#0f0728,#2e1065,#1e1b4b)', 'linear-gradient(90deg,#4c1d95,#7c3aed,#db2777)', '#4c1d95', '#7c3aed', '#db2777', 'rounded-2xl border-t-8'],
+            ['Oceanic Teal', 'linear-gradient(135deg,#042f2e,#115e59,#164e63)', 'linear-gradient(90deg,#0f766e,#0891b2,#0284c7)', '#0f766e', '#0891b2', '#0284c7', 'rounded-3xl'],
+            ['Carbon Titanium', 'linear-gradient(135deg,#09090b,#27272a,#18181b)', 'linear-gradient(90deg,#18181b,#3f3f46,#d97706)', '#18181b', '#3f3f46', '#d97706', 'rounded-none border-4'],
+            ['Indigo Sky', 'linear-gradient(135deg,#1e1b4b,#312e81,#0c4a6e)', 'linear-gradient(90deg,#3730a3,#4f46e5,#0ea5e9)', '#3730a3', '#4f46e5', '#0ea5e9', 'rounded-[44px]']
+        ];
+        const out = [];
+        for (let i = 0; i < 50; i++) {
+            const p = basePalettes[i % basePalettes.length];
+            const v = Math.floor(i / basePalettes.length) + 1;
+            const angle = (125 + i * 17) % 360;
+            out.push({ id: `lp-${i + 1}`, name: `#${i + 1} ${p[0]}${v > 1 ? ' V' + v : ''}`, bgCss: p[1].replace('135deg', `${angle}deg`), hdrCss: p[2], c1: p[3], c2: p[4], c3: p[5], shape: p[6] });
+        }
+        return out;
+    })();
+
+    const AppClient = {
+        token: sessionStorage.getItem('HF_SEP_TOKEN') || '',
+        session: JSON.parse(sessionStorage.getItem('HF_SEP_SESSION') || 'null'),
+        state: null,
+        activeTab: 'dashboard',
+        tempEmpPhoto: '',
+        tempExpBill: '',
+        loginBranding: { themeId: 'lp-1', logo: '', shape: 'rounded-3xl', c1: '#f97316', c2: '#059669', c3: '#1e40af', title: 'HINDUSTAN FABRICATION', subtitle: 'Fabricating Your Imagination • Role-Based Cloud ERP' },
+
+        esc(s) { return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); },
+        todayISO() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; },
+        inr(v) { return '₹' + (Number(v) || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); },
+        hms(sec) { const s = Math.max(0, Math.round(Number(sec) || 0)); return `${String(Math.floor(s/3600)).padStart(2,'0')}:${String(Math.floor((s%3600)/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`; },
+        calcOt(inT, outT) {
+            if (!inT || !outT) return 0;
+            const [oh, om] = outT.split(':').map(Number);
+            const outSec = oh * 3600 + om * 60;
+            const shiftEnd = 18 * 3600 + 30 * 60; // 18:30
+            return outSec > shiftEnd ? (outSec - shiftEnd) : 0;
+        },
+        headers() { return { 'Content-Type': 'application/json', 'Authorization': `Bearer ${this.token}` }; },
+        toast(msg, isErr = false) {
+            const box = document.getElementById('toastBox');
+            box.textContent = msg;
+            box.className = `fixed bottom-4 right-4 z-50 max-w-xs px-4 py-3 rounded-2xl shadow-xl text-xs font-extrabold ${isErr ? 'bg-rose-800 text-white' : 'bg-slate-900 text-white'}`;
+            box.classList.remove('hidden');
+            clearTimeout(this._t);
+            this._t = setTimeout(() => box.classList.add('hidden'), 3000);
+        },
+        readImage(file, maxW = 400) {
+            return new Promise((resolve, reject) => {
+                const r = new FileReader();
+                r.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const s = Math.min(1, maxW / img.width);
+                        const c = document.createElement('canvas');
+                        c.width = Math.round(img.width * s);
+                        c.height = Math.round(img.height * s);
+                        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+                        resolve(c.toDataURL('image/png', 0.85));
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                r.onerror = reject;
+                r.readAsDataURL(file);
+            });
+        },
+
+        applyLoginBranding(cfg) {
+            if (!cfg) return;
+            this.loginBranding = { ...this.loginBranding, ...cfg };
+            const b = this.loginBranding;
+            const themeObj = LOGIN_50_DESIGNS.find(d => d.id === b.themeId) || LOGIN_50_DESIGNS[0];
+            document.getElementById('loginOverlay').style.background = themeObj.bgCss;
+            document.getElementById('loginCardBox').className = `w-full max-w-md bg-white shadow-2xl border-2 border-amber-400/70 overflow-hidden my-auto transition-all duration-300 ${b.shape || themeObj.shape}`;
+            const grad = `linear-gradient(90deg, ${b.c1 || themeObj.c1}, ${b.c2 || themeObj.c2}, ${b.c3 || themeObj.c3})`;
+            document.getElementById('loginCardHeader').style.background = grad;
+            document.getElementById('btnLoginSubmit').style.background = grad;
+
+            const imgEl = document.getElementById('loginCustomLogoImg');
+            const svgEl = document.getElementById('loginDefaultLogoSvg');
+            if (b.logo) { imgEl.src = b.logo; imgEl.classList.remove('hidden'); svgEl.classList.add('hidden'); }
+            else { imgEl.classList.add('hidden'); svgEl.classList.remove('hidden'); }
+
+            document.getElementById('loginCompanyTitle').textContent = b.title || 'HINDUSTAN FABRICATION';
+            document.getElementById('loginCompanySubtitle').textContent = b.subtitle || '';
+            const prev = document.getElementById('settingsLoginLogoPreview');
+            if (prev) { if (b.logo) { prev.src = b.logo; prev.classList.remove('hidden'); } else prev.classList.add('hidden'); }
+            const badge = document.getElementById('activeLoginThemeBadge');
+            if (badge) badge.textContent = `Active: ${themeObj.name}`;
+        },
+
+        async fetchPublicLoginBranding() {
+            try {
+                const cached = localStorage.getItem('HF_LOGIN_BRANDING_CACHE');
+                if (cached) this.applyLoginBranding(JSON.parse(cached));
+            } catch (e) {}
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/login-branding?t=${Date.now()}`);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data.branding) {
+                        localStorage.setItem('HF_LOGIN_BRANDING_CACHE', JSON.stringify(data.branding));
+                        this.applyLoginBranding(data.branding);
+                    }
+                }
+            } catch (e) {}
+        },
+
+        renderLoginDesignStudio() {
+            const grid = document.getElementById('login50DesignsGrid');
+            if (!grid) return;
+            const b = this.loginBranding;
+            document.getElementById('loginCardShapeSelect').value = b.shape || 'rounded-3xl';
+            document.getElementById('loginColor1Input').value = b.c1 || '#f97316';
+            document.getElementById('loginColor2Input').value = b.c2 || '#059669';
+            document.getElementById('loginColor3Input').value = b.c3 || '#1e40af';
+            document.getElementById('loginCustomTitleInput').value = b.title || 'HINDUSTAN FABRICATION';
+            document.getElementById('loginCustomSubInput').value = b.subtitle || '';
+            grid.innerHTML = LOGIN_50_DESIGNS.map(d => `
+                <button type="button" onclick="AppClient.selectLoginDesign('${d.id}')" style="background:${d.bgCss};" class="h-14 rounded-xl border-2 ${b.themeId === d.id ? 'border-amber-400 ring-2 ring-blue-500' : 'border-slate-300'} p-1 flex flex-col justify-between overflow-hidden text-left">
+                    <span style="background:${d.hdrCss};" class="h-3 w-full rounded-md block"></span>
+                    <span class="text-[8px] font-extrabold px-1 rounded bg-white/90 text-slate-900 truncate w-full">${d.name}</span>
+                </button>
+            `).join('');
+        },
+
+        selectLoginDesign(id) {
+            const d = LOGIN_50_DESIGNS.find(x => x.id === id);
+            if (!d) return;
+            this.applyLoginBranding({ themeId: d.id, shape: d.shape, c1: d.c1, c2: d.c2, c3: d.c3 });
+            this.renderLoginDesignStudio();
+        },
+
+        async pushState() {
+            const res = await fetch(`${API_BASE_URL}/api/state`, { method: 'PUT', headers: this.headers(), body: JSON.stringify({ state: this.state }) });
+            if (res.ok) this.renderActiveView();
+        },
+
+        async syncState() {
+            const res = await fetch(`${API_BASE_URL}/api/state?t=${Date.now()}`, { headers: this.headers(), cache: 'no-store' });
+            if (!res.ok) throw new Error('Session expired');
+            const data = await res.json();
+            this.state = data.state;
+            if (this.state.settings?.loginBranding) {
+                this.applyLoginBranding(this.state.settings.loginBranding);
+                localStorage.setItem('HF_LOGIN_BRANDING_CACHE', JSON.stringify(this.state.settings.loginBranding));
+            }
+            document.getElementById('dbModeBadge').textContent = data.db_mode === 'PostgreSQL Cloud' ? '☁️ CENTRAL CLOUD DB' : '⚠️ LOCAL SQLITE';
+            this.renderNavAndHeader();
+            this.renderActiveView();
+        },
+
+        renderNavAndHeader() {
+            const biz = this.state.business || {};
+            document.getElementById('hdrCompanyName').textContent = biz.name || 'HINDUSTAN FABRICATION';
+            document.getElementById('hdrCompanySub').textContent = `${biz.address || ''} • Mob: ${biz.mobile || ''}${biz.gstin ? ' • GSTIN: ' + biz.gstin : ''}`;
+            document.getElementById('activeRoleBadge').textContent = `${this.session.role.toUpperCase()} • ${this.session.user_id}`;
+            document.getElementById('dashRoleWelcome').textContent = `Welcome ${this.session.name} (${this.session.role})`;
+
+            const logoImg = document.getElementById('hdrLogoImg'), logoFb = document.getElementById('hdrLogoFallback');
+            if (biz.logo && biz.logo !== 'DEFAULT_HF_LOGO') { logoImg.src = biz.logo; logoImg.classList.remove('hidden'); logoFb.classList.add('hidden'); }
+            else { logoImg.classList.add('hidden'); logoFb.classList.remove('hidden'); }
+
+            const maint = this.state.settings?.maintenance || {};
+            const mBan = document.getElementById('maintenanceBanner');
+            if (maint.enabled) { document.getElementById('maintenanceBannerText').textContent = maint.message || 'Maintenance Mode'; mBan.classList.remove('hidden'); }
+            else mBan.classList.add('hidden');
+
+            const ml = this.state.settings.moduleLayout;
+            const rolePerms = (this.state.settings.rolePermissions || {})[this.session.role];
+            const allowed = new Set(rolePerms || this.session.allowed_modules || ['dashboard']);
+            const isOwner = this.session.role === 'Owner';
+            const builtIn = ml.order.filter(k => isOwner || allowed.has(k));
+            const custom = (this.state.settings.customModules || []).filter(cm => cm.enabled !== false && (isOwner || allowed.has(cm.id)));
+
+            document.getElementById('mainNavContainer').innerHTML =
+                builtIn.map(k => `<button type="button" onclick="AppClient.switchTab('${k}')" class="tab-shape-rounded ${this.activeTab === k ? 'bg-gradient-to-r from-orange-500 via-emerald-600 to-blue-800 text-white' : 'bg-slate-100 hover:bg-slate-200 text-slate-800'} px-3.5 py-2 text-xs font-extrabold shrink-0">${this.esc(ml.labels[k] || k)}</button>`).join('') +
+                custom.map(cm => `<button type="button" onclick="AppClient.switchTab('${cm.id}')" class="tab-shape-rounded ${this.activeTab === cm.id ? 'bg-indigo-800 text-white' : 'bg-indigo-50 text-indigo-950'} px-3.5 py-2 text-xs font-extrabold shrink-0">${this.esc(cm.icon || '🧩')} ${this.esc(cm.name)}</button>`).join('');
+        },
+
+        switchTab(tabKey) {
+            this.activeTab = tabKey;
+            document.querySelectorAll('.app-view').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById(`view-${tabKey}`);
+            if (target) target.classList.remove('hidden');
+            this.renderNavAndHeader();
+            this.renderActiveView();
+        },
+
+        renderActiveView() {
+            if (!this.state) return;
+            const emps = this.state.employees || [];
+            const quotes = this.state.quotations || [];
+            const invs = this.state.invoices || [];
+            const exps = this.state.expenses || [];
+            const mIso = document.getElementById('payrollMonthInput').value || this.todayISO().slice(0, 7);
+
+            if (this.activeTab === 'dashboard') {
+                const today = this.todayISO();
+                const dayAtt = (this.state.attendance || {})[today] || {};
+                const role = this.session.role;
+                const refId = (this.session.linked_ref || this.session.user_id || '').toUpperCase();
+
+                // DEDICATED CLIENT SELF-SERVICE DASHBOARD
+                if (role === 'Client') {
+                    const myClient = (this.state.clients || []).find(c => c.id.toUpperCase() === refId) || {};
+                    const myName = (myClient.name || this.session.name || '').toLowerCase();
+                    const myQuotes = quotes.filter(q => (q.clientId || '').toUpperCase() === refId || (q.clientName || '').toLowerCase() === myName);
+                    const myInvs = invs.filter(i => (i.clientId || '').toUpperCase() === refId || (i.clientName || '').toLowerCase() === myName);
+                    const totQuoted = myQuotes.reduce((s, q) => s + (Number(q.totalAmount) || 0), 0);
+                    const totBilled = myInvs.reduce((s, i) => s + (Number(i.totalAmount) || 0), 0);
+                    const totPaid = myInvs.reduce((s, i) => s + (Number(i.paidAmount) || 0), 0);
+                    const totDue = Math.max(0, totBilled - totPaid);
+
+                    document.getElementById('dashKpiGrid').innerHTML = `
+                        <div class="bg-teal-700 text-white p-3.5 rounded-2xl col-span-2"><div class="text-[10px] font-bold uppercase">Client Portal ID</div><div class="text-lg font-black">${this.esc(refId)} • ${this.esc(this.session.name)}</div></div>
+                        <div class="bg-emerald-700 text-white p-3.5 rounded-2xl"><div class="text-[10px] font-bold uppercase">My Quotations (${myQuotes.length})</div><div class="text-lg font-black">${this.inr(totQuoted)}</div></div>
+                        <div class="bg-blue-800 text-white p-3.5 rounded-2xl"><div class="text-[10px] font-bold uppercase">Total Invoiced (${myInvs.length})</div><div class="text-lg font-black">${this.inr(totBilled)}</div></div>
+                        <div class="bg-indigo-700 text-white p-3.5 rounded-2xl"><div class="text-[10px] font-bold uppercase">Advance / Paid</div><div class="text-lg font-black">${this.inr(totPaid)}</div></div>
+                        <div class="bg-rose-700 text-white p-3.5 rounded-2xl"><div class="text-[10px] font-bold uppercase">Balance Due</div><div class="text-lg font-black">${this.inr(totDue)}</div></div>
+                    `;
+                    const ml = this.state.settings.moduleLayout;
+                    const rolePerms = (this.state.settings.rolePermissions || {})[role] || ['dashboard', 'quotations', 'invoices'];
+                    document.getElementById('dashModulesGrid').innerHTML = rolePerms.filter(k => k !== 'dashboard').map(k =>
+                        `<button type="button" onclick="AppClient.switchTab('${k}')" class="p-4 rounded-2xl bg-teal-50 hover:bg-teal-800 hover:text-white border border-teal-200 text-left font-black text-xs transition">${this.esc(ml.labels[k] || k)} →</button>`
+                    ).join('');
+                    document.getElementById('dashRecentQuotes').innerHTML = myQuotes.map(q => `
+                        <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 flex justify-between items-center">
+                            <span><b>${this.esc(q.id)}</b> (${this.esc(q.quoteType || 'Standard')}) • ${this.esc(q.subject || '')}</span>
+                            <div class="flex items-center gap-2"><b>${this.inr(q.totalAmount)}</b><button type="button" onclick="AppClient.printSimpleDoc('QUOTATION', '${this.esc(q.id)}', '${this.esc(q.clientName)}', '${this.esc(q.subject || '')}', ${Number(q.totalAmount)||0})" class="px-2 py-0.5 rounded bg-emerald-700 text-white font-bold">🖨️ Print</button></div>
+                        </div>`).join('') || 'No quotations assigned to your account yet.';
+                    document.getElementById('dashRecentInvoices').innerHTML = myInvs.map(i => {
+                        const due = Math.max(0, (Number(i.totalAmount) || 0) - (Number(i.paidAmount) || 0));
+                        return `<div class="p-2.5 rounded-xl bg-blue-50 border border-blue-200 flex justify-between items-center">
+                            <span><b>${this.esc(i.id)}</b> • Paid: <b class="text-emerald-700">${this.inr(i.paidAmount)}</b> • Due: <b class="text-rose-700">${this.inr(due)}</b></span>
+                            <div class="flex items-center gap-2"><b>${this.inr(i.totalAmount)}</b><button type="button" onclick="AppClient.printSimpleDoc('TAX INVOICE', '${this.esc(i.id)}', '${this.esc(i.clientName)}', 'Paid: ${this.inr(i.paidAmount)} | Due: ${this.inr(due)}', ${Number(i.totalAmount)||0})" class="px-2 py-0.5 rounded bg-blue-900 text-amber-300 font-bold">🖨️ Print</button></div>
+                        </div>`;
+                    }).join('') || 'No invoices assigned to your account yet.';
+                    return;
+                }
+
+                // DEDICATED EMPLOYEE SELF-SERVICE DASHBOARD WITH LIVE PUNCH IN / PUNCH OUT
+                if (role === 'Employee') {
+                    const me = emps.find(e => e.id.toUpperCase() === refId) || { id: refId, name: this.session.name, role: 'Staff', wage: 700 };
+                    const myToday = dayAtt[me.id] || { status: 'Not Marked', inTime: '', outTime: '', otSeconds: 0 };
+                    let pDays = 0, hdDays = 0, otSec = 0;
+                    Object.entries(this.state.attendance || {}).forEach(([dk, dm]) => {
+                        if (dk.startsWith(mIso) && dm[me.id]) {
+                            if (dm[me.id].status === 'P') pDays++; else if (dm[me.id].status === 'HD') hdDays++;
+                            otSec += (dm[me.id].otSeconds || 0);
+                        }
+                    });
+                    const earned = (pDays * me.wage) + (hdDays * me.wage * 0.5) + ((otSec / 3600) * (me.wage / 8.5));
+                    const myAdv = (this.state.advances || []).filter(a => a.empId === me.id && (a.date || '').startsWith(mIso) && a.type !== 'Bonus').reduce((s, a) => s + (Number(a.amount) || 0), 0);
+                    const netSalary = earned - myAdv;
+
+                    document.getElementById('dashKpiGrid').innerHTML = `
+                        <div class="bg-slate-900 text-white p-3.5 rounded-2xl col-span-2 flex flex-col justify-between">
+                            <div class="text-[10px] font-bold text-amber-300 uppercase">🕒 Live Attendance Punch (${today})</div>
+                            <div class="text-xs font-bold mt-1">In: <b>${myToday.inTime || '--:--'}</b> | Out: <b>${myToday.outTime || '--:--'}</b> (${myToday.status})</div>
+                            <div class="flex gap-2 mt-2">
+                                <button type="button" onclick="AppClient.punchWorker('${me.id}', 'IN')" class="flex-1 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black text-xs">🟢 Punch In</button>
+                                <button type="button" onclick="AppClient.punchWorker('${me.id}', 'OUT')" class="flex-1 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-black text-xs">🔴 Punch Out</button>
+                            </div>
+                        </div>
+                        <div class="bg-emerald-700 text-white p-3.5 rounded-2xl"><div class="text-[10px] font-bold uppercase">Month Present</div><div class="text-xl font-black">${pDays} P / ${hdDays} HD</div></div>
+                        <div class="bg-indigo-800 text-white p-3.5 rounded-2xl"><div class="text-[10px] font-bold uppercase">Month OT</div><div class="text-lg font-black font-mono">${this.hms(otSec)}</div></div>
+                        <div class="bg-amber-600 text-white p-3.5 rounded-2xl"><div class="text-[10px] font-bold uppercase">Advance Taken</div><div class="text-lg font-black">${this.inr(myAdv)}</div></div>
+                        <div class="bg-blue-900 text-white p-3.5 rounded-2xl"><div class="text-[10px] font-bold uppercase">Net Salary Due</div><div class="text-lg font-black text-amber-300">${this.inr(netSalary)}</div></div>
+                    `;
+                    const ml = this.state.settings.moduleLayout;
+                    const rolePerms = (this.state.settings.rolePermissions || {})[role] || ['dashboard', 'attendance', 'payroll', 'reports'];
+                    document.getElementById('dashModulesGrid').innerHTML = rolePerms.filter(k => k !== 'dashboard').map(k =>
+                        `<button type="button" onclick="AppClient.switchTab('${k}')" class="p-4 rounded-2xl bg-blue-50 hover:bg-blue-900 hover:text-white border border-blue-200 text-left font-black text-xs transition">${this.esc(ml.labels[k] || k)} →</button>`
+                    ).join('');
+                    document.getElementById('dashRecentQuotes').innerHTML = `<div class="p-3 rounded-xl bg-sky-50 font-bold text-sky-950">👷 Worker Profile: <b>${this.esc(me.name)}</b> (${this.esc(me.id)}) • Trade: <b>${this.esc(me.role)}</b> • Daily Rate: <b>${this.inr(me.wage)}</b></div>`;
+                    document.getElementById('dashRecentInvoices').innerHTML = `<button type="button" onclick="AppClient.printEmpAttSlip('${me.id}')" class="w-full py-2.5 rounded-xl bg-emerald-700 text-white font-black">🧾 Download / Print My Attendance Slip (A4)</button>`;
+                    return;
+                }
+
+                // EXECUTIVE DASHBOARD (OWNER / ADMIN / MANAGER / SUPERVISOR)
+                const present = emps.filter(e => dayAtt[e.id]?.status === 'P').length;
+                const qTot = quotes.reduce((s, q) => s + (Number(q.totalAmount) || 0), 0);
+                const iTot = invs.reduce((s, i) => s + (Number(i.totalAmount) || 0), 0);
+                const iDue = invs.reduce((s, i) => s + Math.max(0, (Number(i.totalAmount) || 0) - (Number(i.paidAmount) || 0)), 0);
+                const eTot = exps.filter(x => (x.date || '').startsWith(mIso)).reduce((s, x) => s + (Number(x.amount) || 0), 0);
+
+                document.getElementById('dashKpiGrid').innerHTML = `
+                    <div class="bg-emerald-700 text-white p-3.5 rounded-2xl"><div class="text-[10px] font-bold uppercase">Today Present</div><div class="text-xl font-black">${present} / ${emps.length}</div></div>
+                    <div class="bg-blue-800 text-white p-3.5 rounded-2xl"><div class="text-[10px] font-bold uppercase">Total Staff / Clients</div><div class="text-xl font-black">${emps.length} / ${(this.state.clients||[]).length}</div></div>
+                    <div class="bg-teal-700 text-white p-3.5 rounded-2xl"><div class="text-[10px] font-bold uppercase">Quotations</div><div class="text-lg font-black">${this.inr(qTot)}</div></div>
+                    <div class="bg-indigo-800 text-white p-3.5 rounded-2xl"><div class="text-[10px] font-bold uppercase">Invoices Billed</div><div class="text-lg font-black">${this.inr(iTot)}</div></div>
+                    <div class="bg-amber-600 text-white p-3.5 rounded-2xl"><div class="text-[10px] font-bold uppercase">Customer Due</div><div class="text-lg font-black">${this.inr(iDue)}</div></div>
+                    <div class="bg-rose-700 text-white p-3.5 rounded-2xl"><div class="text-[10px] font-bold uppercase">Month Expense</div><div class="text-lg font-black">${this.inr(eTot)}</div></div>
+                `;
+                const ml = this.state.settings.moduleLayout;
+                const rolePerms = (this.state.settings.rolePermissions || {})[role];
+                const allowed = new Set(rolePerms || this.session.allowed_modules || ['dashboard']);
+                const isOwner = role === 'Owner';
+                document.getElementById('dashModulesGrid').innerHTML = ml.order.filter(k => k !== 'dashboard' && (isOwner || allowed.has(k))).map(k =>
+                    `<button type="button" onclick="AppClient.switchTab('${k}')" class="p-4 rounded-2xl bg-slate-50 hover:bg-blue-900 hover:text-white border text-left font-black text-xs transition">${this.esc(ml.labels[k] || k)} →</button>`
+                ).join('');
+                document.getElementById('dashRecentQuotes').innerHTML = quotes.slice(0, 4).map(q => `<div class="p-2 rounded-xl bg-emerald-50 flex justify-between"><span><b>${this.esc(q.id)}</b> • ${this.esc(q.clientName)}</span><b>${this.inr(q.totalAmount)}</b></div>`).join('') || 'No quotations.';
+                document.getElementById('dashRecentInvoices').innerHTML = invs.slice(0, 4).map(i => `<div class="p-2 rounded-xl bg-blue-50 flex justify-between"><span><b>${this.esc(i.id)}</b> • ${this.esc(i.clientName)}</span><b>${this.inr(i.totalAmount)}</b></div>`).join('') || 'No invoices.';
+            }
+
+            if (this.activeTab === 'attendance') {
+                const d = document.getElementById('attDateInput').value || this.todayISO();
+                const dayLog = (this.state.attendance || {})[d] || {};
+                const isEmpOnly = this.session.role === 'Employee';
+                const refId = (this.session.linked_ref || this.session.user_id || '').toUpperCase();
+                const visibleEmps = isEmpOnly ? emps.filter(e => e.id.toUpperCase() === refId) : emps;
+                let pC = 0, hdC = 0, aC = 0, totW = 0;
+                document.getElementById('attTableBody').innerHTML = visibleEmps.map(e => {
+                    const r = dayLog[e.id] || { status: 'Not Marked', inTime: '09:00', outTime: '18:30', otSeconds: 0 };
+                    if (r.status === 'P') pC++; else if (r.status === 'HD') hdC++; else if (r.status === 'A') aC++;
+                    const base = r.status === 'P' ? e.wage : (r.status === 'HD' ? e.wage * 0.5 : 0);
+                    const otPay = ((r.otSeconds || 0) / 3600) * (e.wage / 8.5);
+                    totW += (base + otPay);
+                    return `<tr>
+                        <td class="p-3 font-black">${this.esc(e.name)} <span class="text-[10px] font-mono text-slate-500">(${this.esc(e.id)})</span></td>
+                        <td class="p-3 space-x-1">
+                            <button type="button" onclick="AppClient.punchWorker('${e.id}','IN')" class="px-2 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-950 font-black text-[10px]">🟢 Punch In</button>
+                            <button type="button" onclick="AppClient.punchWorker('${e.id}','OUT')" class="px-2 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-950 font-black text-[10px]">🔴 Punch Out</button>
+                        </td>
+                        <td class="p-3 space-x-1">
+                            ${isEmpOnly ? `<span class="font-black">${this.esc(r.status)}</span>` : `
+                            <button type="button" onclick="AppClient.setAtt('${e.id}','P')" class="px-2.5 py-1 rounded-lg font-black ${r.status==='P'?'bg-emerald-600 text-white':'bg-slate-100'}">P</button>
+                            <button type="button" onclick="AppClient.setAtt('${e.id}','HD')" class="px-2.5 py-1 rounded-lg font-black ${r.status==='HD'?'bg-amber-500 text-white':'bg-slate-100'}">HD</button>
+                            <button type="button" onclick="AppClient.setAtt('${e.id}','A')" class="px-2.5 py-1 rounded-lg font-black ${r.status==='A'?'bg-rose-600 text-white':'bg-slate-100'}">A</button>`}
+                        </td>
+                        <td class="p-3"><input type="time" value="${r.inTime || '09:00'}" ${isEmpOnly ? 'disabled' : ''} onchange="AppClient.setAttTime('${e.id}', this.value, null)" class="border rounded px-1.5 py-1 font-bold"></td>
+                        <td class="p-3"><input type="time" value="${r.outTime || '18:30'}" ${isEmpOnly ? 'disabled' : ''} onchange="AppClient.setAttTime('${e.id}', null, this.value)" class="border rounded px-1.5 py-1 font-bold"></td>
+                        <td class="p-3 font-mono font-bold text-indigo-700">${this.hms(r.otSeconds || 0)}</td>
+                        <td class="p-3 text-right font-black">${this.inr(base + otPay)}</td>
+                        <td class="p-3 text-center"><button type="button" onclick="AppClient.printEmpAttSlip('${e.id}')" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-900 font-extrabold">🧾 Slip</button></td>
+                    </tr>`;
+                }).join('') || `<tr><td colspan="8" class="p-6 text-center text-slate-400 font-bold">No workers registered.</td></tr>`;
+                document.getElementById('attDailyStats').innerHTML = `
+                    <div class="bg-white p-3 rounded-2xl border"><b>Total:</b> ${visibleEmps.length}</div>
+                    <div class="bg-emerald-50 p-3 rounded-2xl border text-emerald-900"><b>Present:</b> ${pC}</div>
+                    <div class="bg-amber-50 p-3 rounded-2xl border text-amber-900"><b>Half Day:</b> ${hdC}</div>
+                    <div class="bg-rose-50 p-3 rounded-2xl border text-rose-900"><b>Absent:</b> ${aC}</div>
+                    <div class="bg-slate-900 text-amber-400 p-3 rounded-2xl font-black">Total: ${this.inr(totW)}</div>
+                `;
+            }
+
+            if (this.activeTab === 'clients') {
+                const clients = this.state.clients || [];
+                document.getElementById('clCustomId').value = `HF-CLT-${String(clients.length + 1).padStart(3, '0')}`;
+                document.getElementById('clientsCardsGrid').innerHTML = clients.map(c => {
+                    const cQuotes = quotes.filter(q => q.clientId === c.id || (q.clientName || '').toLowerCase() === (c.name || '').toLowerCase());
+                    const cInvs = invs.filter(i => i.clientId === c.id || (i.clientName || '').toLowerCase() === (c.name || '').toLowerCase());
+                    const billed = cInvs.reduce((s, i) => s + (Number(i.totalAmount) || 0), 0);
+                    const paid = cInvs.reduce((s, i) => s + (Number(i.paidAmount) || 0), 0);
+                    return `
+                        <div class="bg-white/95 rounded-2xl border border-teal-200 p-4 space-y-2.5">
+                            <div class="flex justify-between items-center">
+                                <span class="font-mono font-black text-[10px] bg-teal-100 text-teal-950 px-2 py-0.5 rounded">${this.esc(c.id)}</span>
+                                <span class="text-[11px] font-bold text-slate-500">📱 ${this.esc(c.mobile)}</span>
+                            </div>
+                            <div class="font-black text-sm text-slate-900">${this.esc(c.name)}</div>
+                            <div class="text-[11px] text-slate-600">${this.esc(c.address || 'No address')} ${c.gstin ? `• GST: <b>${this.esc(c.gstin)}</b>` : ''}</div>
+                            <div class="bg-slate-50 p-2 rounded-xl text-[11px] flex justify-between">
+                                <span>Quotes: <b>${cQuotes.length}</b></span>
+                                <span>Billed: <b>${this.inr(billed)}</b></span>
+                                <span class="text-rose-700 font-black">Due: ${this.inr(Math.max(0, billed - paid))}</span>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5 pt-2 border-t">
+                                <button type="button" onclick="AppClient.directQuoteForClient('${this.esc(c.id)}')" class="flex-1 py-1.5 rounded-xl bg-emerald-700 text-white font-black text-[11px]">📐 + Quotation</button>
+                                <button type="button" onclick="AppClient.directInvoiceForClient('${this.esc(c.id)}')" class="flex-1 py-1.5 rounded-xl bg-blue-950 text-amber-300 font-black text-[11px]">🧾 + Invoice</button>
+                                <button type="button" onclick="AppClient.deleteClient('${this.esc(c.id)}')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-700 font-bold">🗑</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('') || `<div class="col-span-full bg-white p-6 rounded-2xl text-center text-slate-400 font-bold">No clients registered yet. Add a client above to create direct quotations & invoices.</div>`;
+            }
+
+            if (this.activeTab === 'attendance') {
+                const d = document.getElementById('attDateInput').value || this.todayISO();
+                const dayLog = (this.state.attendance || {})[d] || {};
+                let pC = 0, hdC = 0, aC = 0, totW = 0;
+                document.getElementById('attTableBody').innerHTML = emps.map(e => {
+                    const r = dayLog[e.id] || { status: 'Not Marked', inTime: '09:00', outTime: '18:30', otSeconds: 0 };
+                    if (r.status === 'P') pC++; else if (r.status === 'HD') hdC++; else if (r.status === 'A') aC++;
+                    const base = r.status === 'P' ? e.wage : (r.status === 'HD' ? e.wage * 0.5 : 0);
+                    const otPay = ((r.otSeconds || 0) / 3600) * (e.wage / 8.5);
+                    totW += (base + otPay);
+                    return `<tr>
+                        <td class="p-3 font-black">${this.esc(e.name)} <span class="text-[10px] font-mono text-slate-500">(${this.esc(e.id)})</span></td>
+                        <td class="p-3 font-bold">${this.inr(e.wage)}</td>
+                        <td class="p-3 space-x-1">
+                            <button type="button" onclick="AppClient.setAtt('${e.id}','P')" class="px-2.5 py-1 rounded-lg font-black ${r.status==='P'?'bg-emerald-600 text-white':'bg-slate-100'}">P</button>
+                            <button type="button" onclick="AppClient.setAtt('${e.id}','HD')" class="px-2.5 py-1 rounded-lg font-black ${r.status==='HD'?'bg-amber-500 text-white':'bg-slate-100'}">HD</button>
+                            <button type="button" onclick="AppClient.setAtt('${e.id}','A')" class="px-2.5 py-1 rounded-lg font-black ${r.status==='A'?'bg-rose-600 text-white':'bg-slate-100'}">A</button>
+                        </td>
+                        <td class="p-3"><input type="time" value="${r.inTime || '09:00'}" onchange="AppClient.setAttTime('${e.id}', this.value, null)" class="border rounded px-1.5 py-1 font-bold"></td>
+                        <td class="p-3"><input type="time" value="${r.outTime || '18:30'}" onchange="AppClient.setAttTime('${e.id}', null, this.value)" class="border rounded px-1.5 py-1 font-bold"></td>
+                        <td class="p-3 font-mono font-bold text-indigo-700">${this.hms(r.otSeconds || 0)}</td>
+                        <td class="p-3 text-right font-black">${this.inr(base + otPay)}</td>
+                        <td class="p-3 text-center"><button type="button" onclick="AppClient.printEmpAttSlip('${e.id}')" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-900 font-extrabold">🧾 Slip</button></td>
+                    </tr>`;
+                }).join('') || `<tr><td colspan="8" class="p-6 text-center text-slate-400 font-bold">No workers registered.</td></tr>`;
+                document.getElementById('attDailyStats').innerHTML = `
+                    <div class="bg-white p-3 rounded-2xl border"><b>Total:</b> ${emps.length}</div>
+                    <div class="bg-emerald-50 p-3 rounded-2xl border text-emerald-900"><b>Present:</b> ${pC}</div>
+                    <div class="bg-amber-50 p-3 rounded-2xl border text-amber-900"><b>Half Day:</b> ${hdC}</div>
+                    <div class="bg-rose-50 p-3 rounded-2xl border text-rose-900"><b>Absent:</b> ${aC}</div>
+                    <div class="bg-slate-900 text-amber-400 p-3 rounded-2xl font-black">Total: ${this.inr(totW)}</div>
+                `;
+            }
+
+            if (this.activeTab === 'staff') {
+                const q = (document.getElementById('staffSearchInput').value || '').toLowerCase();
+                const list = emps.filter(e => !q || e.name.toLowerCase().includes(q) || e.id.toLowerCase().includes(q) || (e.role || '').toLowerCase().includes(q));
+                document.getElementById('staffCardsGrid').innerHTML = list.map(e => `
+                    <div class="bg-white/95 rounded-2xl border p-4 space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="font-mono font-bold text-[10px] bg-slate-100 px-2 py-0.5 rounded">${this.esc(e.id)} • ${this.esc(e.status || 'Active')}</span>
+                            <span class="font-black text-emerald-700">${this.inr(e.wage)}/day</span>
+                        </div>
+                        <div class="font-black text-sm text-slate-900">${this.esc(e.name)}</div>
+                        <div class="text-blue-800 font-bold">${this.esc(e.role)} • 📱 ${this.esc(e.mobile)}</div>
+                        <div class="text-[11px] text-slate-500">🩸 ${this.esc(e.blood || '-')} | 🪪 ${this.esc(e.aadhaar || '-')}</div>
+                        <div class="flex flex-wrap gap-1 pt-2 border-t">
+                            <button type="button" onclick="AppClient.openEmpModal('${e.id}')" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-900 font-extrabold">✎ KYC</button>
+                            <button type="button" onclick="AppClient.openHrModal('${e.id}')" class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-950 font-extrabold">⚡ HR Action</button>
+                            <button type="button" onclick="AppClient.printEmpIdCard('${e.id}')" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-950 font-extrabold">🪪 ID</button>
+                            <button type="button" onclick="AppClient.deleteEmp('${e.id}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 font-extrabold ml-auto">🗑</button>
+                        </div>
+                    </div>
+                `).join('') || `<div class="col-span-full bg-white p-6 rounded-2xl text-center text-slate-400 font-bold">No workers registered.</div>`;
+
+                document.getElementById('hrHistoryList').innerHTML = (this.state.hrActions || []).map(h => `
+                    <div class="py-2 flex flex-wrap justify-between items-center gap-2">
+                        <span><b>${this.esc(h.empName)} (${this.esc(h.empId)})</b> — <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-900 font-extrabold">${this.esc(h.actionType)}</span> (${this.esc(h.oldRole)} → ${this.esc(h.newRole)}, ₹${h.oldWage} → ₹${h.newWage})</span>
+                        <span class="text-slate-500">${this.esc(h.fromDate)} • ${this.esc(h.reason || '')}</span>
+                    </div>
+                `).join('') || `<div class="py-3 text-slate-400">No HR lifecycle actions recorded yet.</div>`;
+            }
+
+            if (this.activeTab === 'payroll') {
+                document.getElementById('advEmpSelect').innerHTML = emps.map(e => `<option value="${e.id}">${this.esc(e.id)} — ${this.esc(e.name)}</option>`).join('');
+                document.getElementById('payrollTableBody').innerHTML = emps.map(e => {
+                    let p = 0, hd = 0, otS = 0;
+                    Object.entries(this.state.attendance || {}).forEach(([dk, dm]) => {
+                        if (dk.startsWith(mIso) && dm[e.id]) {
+                            if (dm[e.id].status === 'P') p++; else if (dm[e.id].status === 'HD') hd++;
+                            otS += (dm[e.id].otSeconds || 0);
+                        }
+                    });
+                    const gross = (p * e.wage) + (hd * e.wage * 0.5) + ((otS / 3600) * (e.wage / 8.5));
+                    let adv = 0, bon = 0;
+                    (this.state.advances || []).forEach(a => {
+                        if (a.empId === e.id && (a.date || '').startsWith(mIso)) {
+                            if (a.type === 'Bonus') bon += Number(a.amount) || 0; else adv += Number(a.amount) || 0;
+                        }
+                    });
+                    const net = gross + bon - adv;
+                    return `<tr>
+                        <td class="p-3 font-black">${this.esc(e.name)} (${this.esc(e.id)})</td>
+                        <td class="p-3 font-bold">${p} P / ${hd} HD</td>
+                        <td class="p-3 font-mono">${this.hms(otS)}</td>
+                        <td class="p-3 text-right font-bold">${this.inr(gross + bon)}</td>
+                        <td class="p-3 text-right text-rose-600 font-bold">-${this.inr(adv)}</td>
+                        <td class="p-3 text-right font-black text-emerald-700">${this.inr(net)}</td>
+                        <td class="p-3 text-center"><button type="button" onclick="AppClient.printSalarySlip('${e.id}', '${mIso}', ${p}, ${hd}, ${gross + bon}, ${adv}, ${net})" class="px-2.5 py-1 rounded-lg bg-blue-900 text-white font-bold">💳 Slip</button></td>
+                    </tr>`;
+                }).join('') || `<tr><td colspan="7" class="p-5 text-center text-slate-400">No staff.</td></tr>`;
+            }
+
+            if (this.activeTab === 'reports') {
+                const opts = emps.map(e => `<option value="${e.id}">${this.esc(e.id)} — ${this.esc(e.name)}</option>`).join('');
+                document.getElementById('repSingleEmpSelect').innerHTML = opts;
+                document.getElementById('repIdCardEmpSelect').innerHTML = opts;
+            }
+
+            if (this.activeTab === 'business') {
+                const b = this.state.business || {};
+                document.getElementById('bizNameInput').value = b.name || '';
+                document.getElementById('bizTaglineInput').value = b.tagline || '';
+                document.getElementById('bizMobileInput').value = b.mobile || '';
+                document.getElementById('bizEmailInput').value = b.email || '';
+                document.getElementById('bizGstinInput').value = b.gstin || '';
+                document.getElementById('bizWebsiteInput').value = b.website || '';
+                document.getElementById('bizAddressInput').value = b.address || '';
+                document.getElementById('bizBankInput').value = b.bankDetails || '';
+                const lp = document.getElementById('bizLogoPreview');
+                if (b.logo && b.logo !== 'DEFAULT_HF_LOGO') { lp.src = b.logo; lp.classList.remove('hidden'); }
+                const sp = document.getElementById('bizSignPreview');
+                if (b.signature) { sp.src = b.signature; sp.classList.remove('hidden'); }
+            }
+
+            if (this.activeTab === 'quotations') {
+                const isClient = this.session.role === 'Client';
+                const refId = (this.session.linked_ref || this.session.user_id || '').toUpperCase();
+                const myName = (this.session.name || '').toLowerCase();
+                const clients = this.state.clients || [];
+                document.getElementById('qClientSelect').innerHTML = `<option value="">-- Select Registered Client --</option>` + clients.map(c => `<option value="${this.esc(c.id)}">${this.esc(c.id)} — ${this.esc(c.name)}</option>`).join('');
+                if (isClient) document.getElementById('quotationForm').classList.add('hidden');
+                else document.getElementById('quotationForm').classList.remove('hidden');
+
+                const visQuotes = isClient ? quotes.filter(q => (q.clientId || '').toUpperCase() === refId || (q.clientName || '').toLowerCase() === myName) : quotes;
+                document.getElementById('quotesListBox').innerHTML = visQuotes.map(q => `
+                    <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-wrap justify-between items-center gap-2">
+                        <div><b>${this.esc(q.id)}</b> <span class="px-1.5 py-0.5 rounded bg-emerald-200 text-emerald-950 text-[10px] font-bold">${this.esc(q.quoteType || 'Standard')}</span> • ${this.esc(q.clientName)} (${this.esc(q.subject || '')})</div>
+                        <div class="flex items-center gap-2">
+                            <b class="text-emerald-950">${this.inr(q.totalAmount)}</b>
+                            ${!isClient ? `<button type="button" onclick="AppClient.convertQuoteToInv('${q.id}')" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 font-black">🧾 To Invoice</button>` : ''}
+                            <button type="button" onclick="AppClient.printSimpleDoc('QUOTATION', '${this.esc(q.id)}', '${this.esc(q.clientName)}', '${this.esc(q.subject || '')}', ${Number(q.totalAmount) || 0})" class="px-2.5 py-1 rounded-lg bg-emerald-700 text-white font-bold">🖨️ Print</button>
+                        </div>
+                    </div>
+                `).join('') || 'No quotations yet.';
+            }
+
+            if (this.activeTab === 'invoices') {
+                const isClient = this.session.role === 'Client';
+                const refId = (this.session.linked_ref || this.session.user_id || '').toUpperCase();
+                const myName = (this.session.name || '').toLowerCase();
+                const clients = this.state.clients || [];
+                document.getElementById('iClientSelect').innerHTML = `<option value="">-- Select Client --</option>` + clients.map(c => `<option value="${this.esc(c.id)}">${this.esc(c.id)} — ${this.esc(c.name)}</option>`).join('');
+                if (isClient) document.getElementById('invoiceForm').classList.add('hidden');
+                else document.getElementById('invoiceForm').classList.remove('hidden');
+
+                const visInvs = isClient ? invs.filter(i => (i.clientId || '').toUpperCase() === refId || (i.clientName || '').toLowerCase() === myName) : invs;
+                document.getElementById('invoicesListBox').innerHTML = visInvs.map(i => {
+                    const due = Math.max(0, (Number(i.totalAmount) || 0) - (Number(i.paidAmount) || 0));
+                    return `
+                        <div class="p-3 rounded-xl bg-blue-50 border border-blue-200 flex flex-wrap justify-between items-center gap-2">
+                            <div><b>${this.esc(i.id)}</b> • ${this.esc(i.clientName)}</div>
+                            <div class="flex items-center gap-2">
+                                <span>Total: <b>${this.inr(i.totalAmount)}</b> | Paid/Adv: <b class="text-emerald-700">${this.inr(i.paidAmount)}</b> | Due: <b class="text-rose-700">${this.inr(due)}</b></span>
+                                <button type="button" onclick="AppClient.printSimpleDoc('TAX INVOICE', '${this.esc(i.id)}', '${this.esc(i.clientName)}', 'Paid: ${this.inr(i.paidAmount)} | Due: ${this.inr(due)}', ${Number(i.totalAmount) || 0})" class="px-2.5 py-1 rounded-lg bg-blue-950 text-amber-300 font-bold">🖨️ Print</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('') || 'No invoices yet.';
+            }
+
+            if (this.activeTab === 'expenses') {
+                document.getElementById('expensesListBox').innerHTML = exps.map(x => `
+                    <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 flex flex-wrap justify-between items-center gap-2">
+                        <div><b>${this.esc(x.date)}</b> • <span class="px-2 py-0.5 rounded bg-rose-200 text-rose-950 font-bold">${this.esc(x.category)}</span> — ${this.esc(x.title)}</div>
+                        <div class="flex items-center gap-2">
+                            ${x.billImage ? `<button type="button" onclick="AppClient.viewExpenseBill('${x.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold">🧾 View Bill</button>` : ''}
+                            <b class="text-rose-900">${this.inr(x.amount)}</b>
+                        </div>
+                    </div>
+                `).join('') || 'No expenses yet.';
+            }
+
+            if (this.activeTab === 'settings') {
+                const ml = this.state.settings.moduleLayout;
+                const customMods = this.state.settings.customModules || [];
+                const allKeys = [...ml.order, ...customMods.map(c => c.id)];
+
+                this.renderRoleMatrixCheckboxes();
+
+                document.getElementById('ruModuleCheckboxes').innerHTML = allKeys.map(k => {
+                    const lbl = ml.labels[k] || customMods.find(c => c.id === k)?.name || k;
+                    return `<label class="flex items-center gap-1"><input type="checkbox" class="ru-mod-cb" value="${k}" checked> ${this.esc(lbl)}</label>`;
+                }).join('');
+
+                document.getElementById('roleUsersList').innerHTML = (this.state.users || []).map(u => `
+                    <div class="py-2 flex flex-wrap justify-between items-center gap-2">
+                        <span><b>${this.esc(u.userId)}</b> — ${this.esc(u.name)} <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-950 font-bold">${this.esc(u.role)}</span> • 📱 ${this.esc(u.mobile)}</span>
+                        <div class="flex gap-1">
+                            <button type="button" onclick="AppClient.editRoleUser('${this.esc(u.userId)}')" class="px-2.5 py-1 rounded bg-blue-50 text-blue-900 font-bold">✎ Edit ID/Pwd</button>
+                            ${u.role !== 'Owner' ? `<button type="button" onclick="AppClient.deleteRoleUser('${this.esc(u.userId)}')" class="px-2 py-1 rounded bg-rose-50 text-rose-700 font-bold">🗑</button>` : ''}
+                        </div>
+                    </div>
+                `).join('');
+
+                const maint = this.state.settings.maintenance || {};
+                document.getElementById('maintEnabledCheck').checked = !!maint.enabled;
+                document.getElementById('maintMsgInput').value = maint.message || '';
+
+                document.getElementById('customModulesBuilderList').innerHTML = customMods.map((cm, idx) => `
+                    <div class="p-3 rounded-xl bg-slate-50 border space-y-2">
+                        <div class="flex gap-2">
+                            <input type="text" value="${this.esc(cm.icon || '🧩')}" onchange="AppClient.state.settings.customModules[${idx}].icon=this.value; AppClient.pushState();" class="w-12 px-2 py-1 rounded border text-center font-bold">
+                            <input type="text" value="${this.esc(cm.name || '')}" onchange="AppClient.state.settings.customModules[${idx}].name=this.value; AppClient.pushState();" class="flex-1 px-2 py-1 rounded border font-bold">
+                            <button type="button" onclick="AppClient.switchTab('${cm.id}')" class="px-3 py-1 rounded bg-emerald-600 text-white font-bold">Open</button>
+                        </div>
+                        <textarea rows="3" onchange="AppClient.state.settings.customModules[${idx}].htmlCode=this.value; AppClient.pushState();" class="w-full p-2 rounded border font-mono text-[11px]">${this.esc(cm.htmlCode || '')}</textarea>
+                    </div>
+                `).join('');
+
+                this.renderLoginDesignStudio();
+            }
+
+            // Custom Module Dynamic Render
+            if (this.activeTab.startsWith('cmod_')) {
+                const cm = (this.state.settings.customModules || []).find(x => x.id === this.activeTab);
+                const main = document.getElementById('mainAppContainer');
+                main.querySelectorAll('.custom-mod-sec').forEach(el => el.remove());
+                if (cm) {
+                    const sec = document.createElement('section');
+                    sec.className = 'app-view custom-mod-sec space-y-4';
+                    sec.innerHTML = cm.htmlCode || '';
+                    main.appendChild(sec);
+                }
+            }
+        },
+
+        async setAtt(empId, status) {
+            const d = document.getElementById('attDateInput').value || this.todayISO();
+            if (!this.state.attendance) this.state.attendance = {};
+            if (!this.state.attendance[d]) this.state.attendance[d] = {};
+            const prev = this.state.attendance[d][empId] || { inTime: '09:00', outTime: '18:30', otSeconds: 0 };
+            this.state.attendance[d][empId] = { ...prev, status, otSeconds: this.calcOt(prev.inTime, prev.outTime) };
+            await this.pushState();
+        },
+        async punchWorker(empId, dir) {
+            const d = this.todayISO();
+            const now = new Date();
+            const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            if (!this.state.attendance) this.state.attendance = {};
+            if (!this.state.attendance[d]) this.state.attendance[d] = {};
+            const prev = this.state.attendance[d][empId] || { status: 'P', inTime: hhmm, outTime: '', otSeconds: 0 };
+            if (dir === 'IN') {
+                this.state.attendance[d][empId] = { ...prev, status: 'P', inTime: hhmm };
+                await this.pushState();
+                this.toast(`🟢 Punched IN at ${hhmm}`);
+            } else {
+                const inT = prev.inTime || '09:00';
+                const otSec = this.calcOt(inT, hhmm);
+                this.state.attendance[d][empId] = { ...prev, status: 'P', inTime: inT, outTime: hhmm, otSeconds: otSec };
+                await this.pushState();
+                this.toast(`🔴 Punched OUT at ${hhmm} (OT: ${this.hms(otSec)})`);
+            }
+        },
+        directQuoteForClient(clientId) {
+            const c = (this.state.clients || []).find(x => x.id === clientId);
+            if (!c) return;
+            this.switchTab('quotations');
+            document.getElementById('qCustomNo').value = `QT-${new Date().getFullYear()}-${String((this.state.quotations || []).length + 1).padStart(3, '0')}`;
+            document.getElementById('qClientSelect').value = c.id;
+            document.getElementById('qClientName').value = c.name;
+            document.getElementById('qClientMobile').value = c.mobile || '';
+        },
+        directInvoiceForClient(clientId) {
+            const c = (this.state.clients || []).find(x => x.id === clientId);
+            if (!c) return;
+            this.switchTab('invoices');
+            document.getElementById('iCustomNo').value = `INV-${new Date().getFullYear()}-${String((this.state.invoices || []).length + 1).padStart(3, '0')}`;
+            document.getElementById('iClientSelect').value = c.id;
+            document.getElementById('iClientName').value = c.name;
+        },
+        async deleteClient(clientId) {
+            this.state.clients = (this.state.clients || []).filter(c => c.id !== clientId);
+            await this.pushState();
+            this.toast('Client removed.');
+        },
+        renderRoleMatrixCheckboxes() {
+            const role = document.getElementById('roleMatrixSelect')?.value || 'Client';
+            const ml = this.state.settings.moduleLayout;
+            const customMods = this.state.settings.customModules || [];
+            const allKeys = [...ml.order, ...customMods.map(c => c.id)];
+            const perms = new Set(((this.state.settings.rolePermissions || {})[role]) || ['dashboard']);
+            const box = document.getElementById('roleMatrixCheckboxes');
+            if (!box) return;
+            box.innerHTML = allKeys.map(k => {
+                const lbl = ml.labels[k] || customMods.find(c => c.id === k)?.name || k;
+                const locked = (role === 'Owner' && k === 'settings') || k === 'dashboard';
+                return `<label class="flex items-center gap-2 p-1.5 rounded-lg bg-white border"><input type="checkbox" class="rm-mod-cb" value="${k}" ${perms.has(k) ? 'checked' : ''} ${locked ? 'disabled' : ''}> <span>${this.esc(lbl)}</span></label>`;
+            }).join('');
+        },
+
+        openEmpModal(empId = null) {
+            this.tempEmpPhoto = '';
+            if (empId) {
+                const e = (this.state.employees || []).find(x => x.id === empId);
+                if (!e) return;
+                document.getElementById('empEditOrigId').value = e.id;
+                document.getElementById('empCustomIdInput').value = e.id;
+                document.getElementById('empNameInput').value = e.name || '';
+                document.getElementById('empMobileInput').value = e.mobile || '';
+                document.getElementById('empRoleInput').value = e.role || '';
+                document.getElementById('empWageInput').value = e.wage || 700;
+                document.getElementById('empBloodInput').value = e.blood || '';
+                document.getElementById('empAadhaarInput').value = e.aadhaar || '';
+                document.getElementById('empBankInput').value = e.bank || '';
+                this.tempEmpPhoto = e.photo || '';
+            } else {
+                document.getElementById('employeeForm').reset();
+                document.getElementById('empEditOrigId').value = '';
+                const nextNum = String((this.state.employees || []).length + 1).padStart(3, '0');
+                document.getElementById('empCustomIdInput').value = `HF-STTAF-${nextNum}`;
+                document.getElementById('empWageInput').value = 700;
+            }
+            document.getElementById('employeeModal').classList.remove('hidden');
+        },
+        async deleteEmp(empId) {
+            this.state.employees = (this.state.employees || []).filter(e => e.id !== empId);
+            await this.pushState();
+            this.toast('Worker removed.');
+        },
+
+        openHrModal(empId) {
+            const e = (this.state.employees || []).find(x => x.id === empId);
+            if (!e) return;
+            document.getElementById('hrModalTitle').textContent = `⚡ HR Action: ${e.name} (${e.id})`;
+            document.getElementById('hrEmpId').value = e.id;
+            document.getElementById('hrNewRole').value = e.role || '';
+            document.getElementById('hrNewWage').value = e.wage || 700;
+            document.getElementById('hrFromDate').value = this.todayISO();
+            document.getElementById('hrActionModal').classList.remove('hidden');
+        },
+
+        editRoleUser(uid) {
+            const u = (this.state.users || []).find(x => x.userId === uid);
+            if (!u) return;
+            document.getElementById('ruRole').value = u.role;
+            document.getElementById('ruUserId').value = u.userId;
+            document.getElementById('ruName').value = u.name;
+            document.getElementById('ruMobile').value = u.mobile;
+            document.getElementById('ruPassword').value = '';
+            const setMods = new Set(u.allowedModules || []);
+            document.querySelectorAll('.ru-mod-cb').forEach(cb => { cb.checked = setMods.has(cb.value); });
+            this.toast(`Editing ${uid} — Enter new password & click Save User.`);
+        },
+        async deleteRoleUser(uid) {
+            const res = await fetch(`${API_BASE_URL}/api/users/${encodeURIComponent(uid)}`, { method: 'DELETE', headers: this.headers() });
+            if (res.ok) { await this.syncState(); this.toast(`User ${uid} deleted.`); }
+        },
+
+        async convertQuoteToInv(qId) {
+            const q = (this.state.quotations || []).find(x => x.id === qId);
+            if (!q) return;
+            const invId = `INV-${new Date().getFullYear()}-${String((this.state.invoices || []).length + 1).padStart(3, '0')}`;
+            this.state.invoices.unshift({ id: invId, date: this.todayISO(), clientName: q.clientName, totalAmount: q.totalAmount, paidAmount: 0 });
+            await this.pushState();
+            this.toast(`Converted to ${invId}!`);
+        },
+
+        viewExpenseBill(expId) {
+            const ex = (this.state.expenses || []).find(x => x.id === expId);
+            if (!ex || !ex.billImage) return;
+            this.openPrintModal(`Bill Receipt - ${ex.title}`, `<div class="a4-paper-base" style="padding:20px;text-align:center;"><h2 style="font-weight:900;margin-bottom:12px;">${this.esc(ex.title)} — ${this.inr(ex.amount)} (${this.esc(ex.date)})</h2><img src="${ex.billImage}" style="max-width:100%;max-height:240mm;margin:auto;border:1px solid #ccc;"></div>`);
+        },
+
+        openPrintModal(title, html) {
+            document.getElementById('printPreviewTitle').textContent = title;
+            document.getElementById('printModalBody').innerHTML = html;
+            document.getElementById('printPreviewModal').classList.remove('hidden');
+            document.getElementById('btnModalDirectPrint').onclick = () => {
+                const st = document.getElementById('print-stage');
+                st.innerHTML = html;
+                st.classList.remove('hidden');
+                setTimeout(() => { window.print(); st.classList.add('hidden'); }, 200);
+            };
+        },
+        printSimpleDoc(type, docNo, client, desc, amt) {
+            const biz = this.state.business || {};
+            this.openPrintModal(`${type} - ${docNo}`, `
+                <div class="a4-paper-base"><div class="a4-layer-content"><div>
+                    <div style="border-bottom:3px solid #1e3a8a;padding-bottom:10px;margin-bottom:16px;display:flex;justify-content:space-between;">
+                        <div><div style="font-size:20px;font-weight:900;color:#0f172a;">${this.esc(biz.name)}</div><div style="font-size:11px;color:#475569;">${this.esc(biz.address)} • Mob: ${this.esc(biz.mobile)}</div></div>
+                        <div style="text-align:right;"><div style="font-size:14px;font-weight:900;color:#1e3a8a;">${type}</div><div>Ref: <b>${docNo}</b></div><div>Date: ${this.todayISO()}</div></div>
+                    </div>
+                    <div style="padding:14px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;margin-bottom:16px;">
+                        <div style="font-size:11px;color:#64748b;font-weight:800;">PARTY / CLIENT</div>
+                        <div style="font-size:15px;font-weight:900;">${client}</div>
+                        <div style="margin-top:6px;">Details: <b>${desc}</b></div>
+                    </div>
+                    <div style="text-align:right;font-size:18px;font-weight:900;color:#065f46;">GRAND TOTAL: ${this.inr(amt)}</div>
+                </div>
+                <div style="border-top:1px dashed #94a3b8;padding-top:10px;display:flex;justify-content:space-between;font-size:10px;">
+                    <span>Digitally Verified • ${this.esc(biz.name)}</span><span>Authorized Signatory</span>
+                </div></div></div>
+            `);
+        },
+        printEmpAttSlip(empId) {
+            const e = (this.state.employees || []).find(x => x.id === empId);
+            if (!e) return;
+            const from = document.getElementById('repFromDate').value || `${this.todayISO().slice(0, 7)}-01`;
+            const to = document.getElementById('repToDate').value || this.todayISO();
+            const rows = Object.entries(this.state.attendance || {}).filter(([d]) => d >= from && d <= to).sort().map(([d, dm]) => {
+                const r = dm[e.id]; if (!r) return '';
+                return `<tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:6px;">${d}</td><td style="padding:6px;font-weight:800;">${r.status}</td><td style="padding:6px;">${r.inTime} - ${r.outTime}</td><td style="padding:6px;">${this.hms(r.otSeconds || 0)}</td></tr>`;
+            }).join('');
+            this.printSimpleDoc('EMPLOYEE ATTENDANCE SLIP', `${e.id}`, `${e.name} (${e.role})`, `Period: ${from} to ${to}<table style="width:100%;margin-top:10px;border-collapse:collapse;"><thead><tr style="background:#0f172a;color:#fff;"><th style="padding:6px;text-align:left;">Date</th><th style="padding:6px;text-align:left;">Status</th><th style="padding:6px;text-align:left;">Timing</th><th style="padding:6px;text-align:left;">OT</th></tr></thead><tbody>${rows}</tbody></table>`, e.wage);
+        },
+        printSalarySlip(empId, mIso, p, hd, gross, adv, net) {
+            const e = (this.state.employees || []).find(x => x.id === empId);
+            if (!e) return;
+            this.printSimpleDoc('MONTHLY SALARY SLIP', `${e.id}-${mIso}`, `${e.name} (${e.role})`, `Month: ${mIso} | Present: ${p} | Half-Day: ${hd} | Gross: ${this.inr(gross)} | Advance: -${this.inr(adv)}`, net);
+        },
+        printEmpIdCard(empId) {
+            const e = (this.state.employees || []).find(x => x.id === empId);
+            if (!e) return;
+            const biz = this.state.business || {};
+            this.openPrintModal(`ID Card - ${e.name}`, `<div style="padding:30px;display:flex;justify-content:center;"><div class="id-card-box" style="padding:10px;display:flex;flex-direction:column;justify-content:space-between;"><div style="background:#1e3a8a;color:#fff;padding:5px 8px;font-weight:900;font-size:10px;">${this.esc(biz.name)} • STAFF ID</div><div style="font-size:10px;"><div><b>${this.esc(e.name)}</b> (${this.esc(e.id)})</div><div>Role: ${this.esc(e.role)} | Blood: <b>${this.esc(e.blood || '-')}</b></div><div>Mobile: ${this.esc(e.mobile)}</div></div><div style="font-size:8px;color:#475569;border-top:1px solid #cbd5e1;padding-top:3px;">${this.esc(biz.mobile)}</div></div></div>`);
+        },
+
+        init() {
+            document.getElementById('attDateInput').value = this.todayISO();
+            document.getElementById('advDateInput').value = this.todayISO();
+            document.getElementById('qDate').value = this.todayISO();
+            document.getElementById('iDate').value = this.todayISO();
+            document.getElementById('expDate').value = this.todayISO();
+            document.getElementById('payrollMonthInput').value = this.todayISO().slice(0, 7);
+            document.getElementById('repAllMonthInput').value = this.todayISO().slice(0, 7);
+            document.getElementById('repFromDate').value = `${this.todayISO().slice(0, 7)}-01`;
+            document.getElementById('repToDate').value = this.todayISO();
+
+            setInterval(() => {
+                const now = new Date();
+                document.getElementById('liveClockTime').textContent = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }).toUpperCase();
+                document.getElementById('liveClockDate').textContent = now.toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
+            }, 1000);
+
+            document.getElementById('attDateInput').onchange = () => this.renderActiveView();
+            document.getElementById('payrollMonthInput').onchange = () => this.renderActiveView();
+            document.getElementById('staffSearchInput').oninput = () => this.renderActiveView();
+
+            document.getElementById('btnToggleLoginPwd').onclick = () => {
+                const p = document.getElementById('loginPassword');
+                p.type = p.type === 'password' ? 'text' : 'password';
+                document.getElementById('btnToggleLoginPwd').textContent = p.type === 'password' ? 'Show' : 'Hide';
+            };
+            document.getElementById('btnQuickDashboard').onclick = () => this.switchTab('dashboard');
+            document.getElementById('btnForceCloudSync').onclick = () => this.syncState().then(() => this.toast('🔄 Synced with Central Server!'));
+            document.getElementById('btnLogout').onclick = async () => {
+                try { await fetch(`${API_BASE_URL}/api/logout`, { method: 'POST', headers: this.headers() }); } catch (e) {}
+                sessionStorage.clear();
+                location.reload();
+            };
+
+            document.getElementById('dashPrintPayrollBtn').onclick = () => this.switchTab('payroll');
+            document.getElementById('dashPrintExpenseBtn').onclick = () => this.switchTab('expenses');
+            document.getElementById('btnGenAllEmpReport').onclick = () => this.switchTab('payroll');
+            document.getElementById('btnGenSingleEmpReport').onclick = () => {
+                const id = document.getElementById('repSingleEmpSelect').value;
+                if (id) this.printEmpAttSlip(id);
+            };
+            document.getElementById('btnGenIdCard').onclick = () => {
+                const id = document.getElementById('repIdCardEmpSelect').value;
+                if (id) this.printEmpIdCard(id);
+            };
+
+            document.getElementById('btnPunchAllIn').onclick = async () => {
+                const d = document.getElementById('attDateInput').value || this.todayISO();
+                const now = new Date();
+                const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+                if (!this.state.attendance) this.state.attendance = {};
+                if (!this.state.attendance[d]) this.state.attendance[d] = {};
+                (this.state.employees || []).forEach(e => { this.state.attendance[d][e.id] = { status: 'P', inTime: hhmm, outTime: '', otSeconds: 0 }; });
+                await this.pushState();
+                this.toast(`All staff Punched In at ${hhmm}!`);
+            };
+            document.getElementById('btnMarkAllPresent').onclick = async () => {
+                const d = document.getElementById('attDateInput').value || this.todayISO();
+                if (!this.state.attendance) this.state.attendance = {};
+                if (!this.state.attendance[d]) this.state.attendance[d] = {};
+                (this.state.employees || []).forEach(e => { this.state.attendance[d][e.id] = { status: 'P', inTime: '09:00', outTime: '18:30', otSeconds: 0 }; });
+                await this.pushState();
+                this.toast('All staff marked Present!');
+            };
+            document.getElementById('btnPrintDailyAtt').onclick = () => {
+                const d = document.getElementById('attDateInput').value || this.todayISO();
+                this.printSimpleDoc('DAILY ATTENDANCE SHEET', d, 'All Workshop Staff', `Date: ${d}`, 0);
+            };
+
+            document.getElementById('btnOpenAddEmp').onclick = () => this.openEmpModal();
+            document.getElementById('btnCloseEmpModal').onclick = () => document.getElementById('employeeModal').classList.add('hidden');
+            document.getElementById('btnCancelEmpModal').onclick = () => document.getElementById('employeeModal').classList.add('hidden');
+            document.getElementById('empPhotoFile').onchange = async (e) => {
+                const f = e.target.files?.[0]; if (f) this.tempEmpPhoto = await this.readImage(f, 300);
+            };
+            document.getElementById('employeeForm').onsubmit = async (e) => {
+                e.preventDefault();
+                const origId = document.getElementById('empEditOrigId').value;
+                const empId = document.getElementById('empCustomIdInput').value.trim().toUpperCase();
+                const empObj = {
+                    id: empId,
+                    name: document.getElementById('empNameInput').value.trim(),
+                    mobile: document.getElementById('empMobileInput').value.trim(),
+                    role: document.getElementById('empRoleInput').value.trim(),
+                    wage: Number(document.getElementById('empWageInput').value) || 700,
+                    blood: document.getElementById('empBloodInput').value.trim().toUpperCase(),
+                    aadhaar: document.getElementById('empAadhaarInput').value.trim(),
+                    bank: document.getElementById('empBankInput').value.trim(),
+                    photo: this.tempEmpPhoto,
+                    status: 'Active'
+                };
+                if (origId) {
+                    const idx = (this.state.employees || []).findIndex(x => x.id === origId);
+                    if (idx >= 0) this.state.employees[idx] = empObj;
+                } else {
+                    this.state.employees.push(empObj);
+                    // Also create backend Employee Login User (Default password = registered mobile)
+                    await fetch(`${API_BASE_URL}/api/users`, {
+                        method: 'POST', headers: this.headers(),
+                        body: JSON.stringify({ user_id: empId, name: empObj.name, role: 'Employee', mobile: empObj.mobile, password: empObj.mobile, linked_ref: empId })
+                    });
+                }
+                await this.pushState();
+                document.getElementById('employeeModal').classList.add('hidden');
+                this.toast(`Worker ${empId} saved (Login Pwd = ${empObj.mobile})!`);
+            };
+
+            document.getElementById('hrActionForm').onsubmit = async (e) => {
+                e.preventDefault();
+                const res = await fetch(`${API_BASE_URL}/api/hr-action`, {
+                    method: 'POST', headers: this.headers(),
+                    body: JSON.stringify({
+                        emp_id: document.getElementById('hrEmpId').value,
+                        action_type: document.getElementById('hrActionType').value,
+                        new_role: document.getElementById('hrNewRole').value,
+                        new_wage: Number(document.getElementById('hrNewWage').value) || 0,
+                        from_date: document.getElementById('hrFromDate').value,
+                        to_date: document.getElementById('hrToDate').value,
+                        reason: document.getElementById('hrReason').value
+                    })
+                });
+                if (res.ok) {
+                    document.getElementById('hrActionModal').classList.add('hidden');
+                    await this.syncState();
+                    this.toast('HR Action saved & applied!');
+                }
+            };
+
+            document.getElementById('advanceEntryForm').onsubmit = async (e) => {
+                e.preventDefault();
+                if (!this.state.advances) this.state.advances = [];
+                this.state.advances.unshift({
+                    id: `ADV-${Date.now().toString(36).toUpperCase()}`,
+                    empId: document.getElementById('advEmpSelect').value,
+                    date: document.getElementById('advDateInput').value || this.todayISO(),
+                    type: document.getElementById('advTypeSelect').value,
+                    amount: Number(document.getElementById('advAmountInput').value) || 0,
+                    note: document.getElementById('advNoteInput').value.trim()
+                });
+                await this.pushState();
+                document.getElementById('advAmountInput').value = '';
+                document.getElementById('advNoteInput').value = '';
+                this.toast('Advance / Payment entry saved!');
+            };
+
+            document.getElementById('bizLogoFile').onchange = async (e) => {
+                const f = e.target.files?.[0]; if (!f) return;
+                this.state.business.logo = await this.readImage(f, 300);
+                await this.pushState();
+                this.renderNavAndHeader();
+                this.toast('Company Logo saved!');
+            };
+            document.getElementById('bizSignFile').onchange = async (e) => {
+                const f = e.target.files?.[0]; if (!f) return;
+                this.state.business.signature = await this.readImage(f, 360);
+                await this.pushState();
+                this.toast('Signature saved!');
+            };
+            document.getElementById('businessProfileForm').onsubmit = async (e) => {
+                e.preventDefault();
+                Object.assign(this.state.business, {
+                    name: document.getElementById('bizNameInput').value.trim(),
+                    tagline: document.getElementById('bizTaglineInput').value.trim(),
+                    mobile: document.getElementById('bizMobileInput').value.trim(),
+                    email: document.getElementById('bizEmailInput').value.trim(),
+                    gstin: document.getElementById('bizGstinInput').value.trim().toUpperCase(),
+                    website: document.getElementById('bizWebsiteInput').value.trim(),
+                    address: document.getElementById('bizAddressInput').value.trim(),
+                    bankDetails: document.getElementById('bizBankInput').value.trim()
+                });
+                await this.pushState();
+                this.renderNavAndHeader();
+                this.toast('Business profile saved!');
+            };
+
+            document.getElementById('btnPrintExpenseReport').onclick = () => {
+                const tot = (this.state.expenses || []).reduce((s, x) => s + (Number(x.amount) || 0), 0);
+                this.printSimpleDoc('WORKSHOP EXPENSE STATEMENT', `EXP-${this.todayISO()}`, 'Hindustan Fabrication Workshop', `Total Vouchers: ${(this.state.expenses || []).length}`, tot);
+            };
+
+            document.getElementById('clientAddForm').onsubmit = async (e) => {
+                e.preventDefault();
+                if (!this.state.clients) this.state.clients = [];
+                const clId = document.getElementById('clCustomId').value.trim().toUpperCase();
+                const clObj = {
+                    id: clId,
+                    name: document.getElementById('clName').value.trim(),
+                    mobile: document.getElementById('clMobile').value.trim(),
+                    gstin: document.getElementById('clGstin').value.trim().toUpperCase(),
+                    address: document.getElementById('clAddress').value.trim()
+                };
+                this.state.clients.push(clObj);
+                await fetch(`${API_BASE_URL}/api/users`, {
+                    method: 'POST', headers: this.headers(),
+                    body: JSON.stringify({ user_id: clId, name: clObj.name, role: 'Client', mobile: clObj.mobile, password: clObj.mobile, linked_ref: clId })
+                });
+                await this.pushState();
+                e.target.reset();
+                this.toast(`Client ${clId} saved! Login Pwd = ${clObj.mobile}`);
+            };
+
+            document.getElementById('qClientSelect').onchange = (e) => {
+                const c = (this.state.clients || []).find(x => x.id === e.target.value);
+                if (c) { document.getElementById('qClientName').value = c.name; document.getElementById('qClientMobile').value = c.mobile || ''; }
+            };
+            document.getElementById('iClientSelect').onchange = (e) => {
+                const c = (this.state.clients || []).find(x => x.id === e.target.value);
+                if (c) { document.getElementById('iClientName').value = c.name; }
+            };
+
+            document.getElementById('roleMatrixSelect').onchange = () => this.renderRoleMatrixCheckboxes();
+            document.getElementById('btnSaveRoleMatrix').onclick = async () => {
+                const role = document.getElementById('roleMatrixSelect').value;
+                const selectedMods = Array.from(document.querySelectorAll('.rm-mod-cb:checked')).map(cb => cb.value);
+                if (!selectedMods.includes('dashboard')) selectedMods.unshift('dashboard');
+                if (!this.state.settings.rolePermissions) this.state.settings.rolePermissions = {};
+                this.state.settings.rolePermissions[role] = selectedMods;
+                await this.pushState();
+                this.renderNavAndHeader();
+                this.toast(`✅ ${role} role dashboard permissions updated!`);
+            };
+
+            document.getElementById('quotationForm').onsubmit = async (e) => {
+                e.preventDefault();
+                this.state.quotations.unshift({
+                    id: document.getElementById('qCustomNo').value.trim().toUpperCase(),
+                    clientId: document.getElementById('qClientSelect').value || '',
+                    quoteType: document.getElementById('qType').value || 'Standard',
+                    date: document.getElementById('qDate').value || this.todayISO(),
+                    clientName: document.getElementById('qClientName').value.trim(),
+                    clientMobile: document.getElementById('qClientMobile').value.trim(),
+                    subject: document.getElementById('qSubject').value.trim(),
+                    totalAmount: Number(document.getElementById('qTotalAmount').value) || 0,
+                    status: 'Pending'
+                });
+                await this.pushState(); e.target.reset(); document.getElementById('qDate').value = this.todayISO(); this.toast('Quotation saved!');
+            };
+
+            document.getElementById('invoiceForm').onsubmit = async (e) => {
+                e.preventDefault();
+                this.state.invoices.unshift({
+                    id: document.getElementById('iCustomNo').value.trim().toUpperCase(),
+                    clientId: document.getElementById('iClientSelect').value || '',
+                    date: document.getElementById('iDate').value || this.todayISO(),
+                    clientName: document.getElementById('iClientName').value.trim(),
+                    totalAmount: Number(document.getElementById('iTotalAmount').value) || 0,
+                    paidAmount: Number(document.getElementById('iPaidAmount').value) || 0
+                });
+                await this.pushState(); e.target.reset(); document.getElementById('iDate').value = this.todayISO(); this.toast('Tax Invoice saved!');
+            };
+
+            document.getElementById('expBillFile').onchange = async (e) => {
+                const f = e.target.files?.[0]; if (!f) return;
+                this.tempExpBill = await this.readImage(f, 800);
+                document.getElementById('expBillLabel').textContent = '✅ Bill Attached';
+            };
+            document.getElementById('expenseForm').onsubmit = async (e) => {
+                e.preventDefault();
+                this.state.expenses.unshift({
+                    id: `EXP-${Date.now().toString(36).toUpperCase()}`,
+                    date: document.getElementById('expDate').value || this.todayISO(),
+                    category: document.getElementById('expCategory').value,
+                    title: document.getElementById('expTitle').value.trim(),
+                    billImage: this.tempExpBill,
+                    amount: Number(document.getElementById('expAmount').value) || 0
+                });
+                this.tempExpBill = '';
+                document.getElementById('expBillLabel').textContent = '📎 Upload Bill';
+                await this.pushState(); e.target.reset(); document.getElementById('expDate').value = this.todayISO(); this.toast('Expense & Bill saved!');
+            };
+
+            // Login Panel Branding Studio Events
+            document.getElementById('loginLogoUploadFile').onchange = async (e) => {
+                const f = e.target.files?.[0]; if (!f) return;
+                const dataUrl = await this.readImage(f, 360);
+                this.applyLoginBranding({ logo: dataUrl });
+                this.toast('Login Logo uploaded! Click Save Login Panel Design.');
+            };
+            document.getElementById('btnResetLoginLogo').onclick = () => { this.applyLoginBranding({ logo: '' }); this.toast('Default Logo restored.'); };
+            document.getElementById('btnSaveLoginDesign').onclick = async () => {
+                if (!this.state) return;
+                const updated = {
+                    ...this.loginBranding,
+                    shape: document.getElementById('loginCardShapeSelect').value,
+                    c1: document.getElementById('loginColor1Input').value,
+                    c2: document.getElementById('loginColor2Input').value,
+                    c3: document.getElementById('loginColor3Input').value,
+                    title: document.getElementById('loginCustomTitleInput').value.trim() || 'HINDUSTAN FABRICATION',
+                    subtitle: document.getElementById('loginCustomSubInput').value.trim()
+                };
+                this.applyLoginBranding(updated);
+                this.state.settings.loginBranding = updated;
+                localStorage.setItem('HF_LOGIN_BRANDING_CACHE', JSON.stringify(updated));
+                await this.pushState();
+                this.toast('✅ Login Panel Logo & Design saved on Server!');
+            };
+
+            // Role User Auto-ID & Backend Save
+            document.getElementById('btnAutoGenRoleUser').onclick = () => {
+                const role = document.getElementById('ruRole').value;
+                const prefixes = { Admin: 'HF-Admin-', Manager: 'HF-MAG-', Supervisor: 'HF-SUP-', Client: 'HF-CLT-', Employee: 'HF-STTAF-' };
+                const pad = (role === 'Client' || role === 'Employee') ? 3 : 2;
+                const count = (this.state?.users || []).filter(u => u.role === role).length + 1;
+                document.getElementById('ruUserId').value = `${prefixes[role] || 'HF-USR-'}${String(count).padStart(pad, '0')}`;
+            };
+            document.getElementById('roleUserForm').onsubmit = async (e) => {
+                e.preventDefault();
+                const mob = document.getElementById('ruMobile').value.trim();
+                const allowed_modules = Array.from(document.querySelectorAll('.ru-mod-cb:checked')).map(cb => cb.value);
+                const res = await fetch(`${API_BASE_URL}/api/users`, {
+                    method: 'POST', headers: this.headers(),
+                    body: JSON.stringify({
+                        user_id: document.getElementById('ruUserId').value.trim(),
+                        name: document.getElementById('ruName').value.trim(),
+                        role: document.getElementById('ruRole').value,
+                        mobile: mob,
+                        password: document.getElementById('ruPassword').value.trim() || mob,
+                        allowed_modules
+                    })
+                });
+                const d = await res.json();
+                if (!res.ok) return this.toast(d.detail || 'Error', true);
+                e.target.reset();
+                await this.syncState();
+                this.toast('Backend User & Dashboard Permissions Saved!');
+            };
+
+            document.getElementById('btnSaveMaint').onclick = async () => {
+                this.state.settings.maintenance = {
+                    enabled: document.getElementById('maintEnabledCheck').checked,
+                    message: document.getElementById('maintMsgInput').value.trim()
+                };
+                await this.pushState(); this.renderNavAndHeader(); this.toast('Maintenance settings saved!');
+            };
+            document.getElementById('btnAddCustomModule').onclick = async () => {
+                if (!this.state.settings.customModules) this.state.settings.customModules = [];
+                this.state.settings.customModules.push({ id: `cmod_${Date.now().toString(36)}`, enabled: true, icon: '🧩', name: 'New Custom Module', htmlCode: '<div class="bg-white p-5 rounded-2xl border font-bold">Custom Module Active</div>' });
+                await this.pushState(); this.renderNavAndHeader();
+            };
+
+            this.fetchPublicLoginBranding();
+
+            document.getElementById('loginForm').onsubmit = async (e) => {
+                e.preventDefault();
+                const user_id = document.getElementById('loginUserId').value.trim();
+                const password = document.getElementById('loginPassword').value.trim();
+                const errBox = document.getElementById('loginErrorMsg');
+                try {
+                    const res = await fetch(`${API_BASE_URL}/api/login`, {
+                        method: 'POST', headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ user_id, password })
+                    });
+                    const data = await res.json();
+                    if (!res.ok) throw new Error(data.detail || 'Invalid User ID or Password');
+                    errBox.classList.add('hidden');
+                    this.token = data.token;
+                    this.session = data.session;
+                    sessionStorage.setItem('HF_SEP_TOKEN', this.token);
+                    sessionStorage.setItem('HF_SEP_SESSION', JSON.stringify(this.session));
+                    document.getElementById('loginOverlay').classList.add('hidden');
+                    document.getElementById('appShell').classList.remove('hidden');
+                    await this.syncState();
+                    this.toast(`Welcome ${this.session.name} (${this.session.role})!`);
+                } catch (err) {
+                    errBox.textContent = `❌ ${err.message}`;
+                    errBox.classList.remove('hidden');
+                }
+            };
+
+            if (this.token && this.session) {
+                document.getElementById('loginOverlay').classList.add('hidden');
+                document.getElementById('appShell').classList.remove('hidden');
+                this.syncState().catch(() => { sessionStorage.clear(); location.reload(); });
+            }
+        }
+    };
+
+    window.addEventListener('DOMContentLoaded', () => AppClient.init());
+    </script>
+</body>
+</html>
