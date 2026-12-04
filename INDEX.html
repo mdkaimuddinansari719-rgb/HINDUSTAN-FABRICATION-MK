@@ -987,40 +987,6 @@
                 }).join('') || `<div class="col-span-full bg-white p-6 rounded-2xl text-center text-slate-400 font-bold">No clients registered yet. Add a client above to create direct quotations & invoices.</div>`;
             }
 
-            if (this.activeTab === 'attendance') {
-                const d = document.getElementById('attDateInput').value || this.todayISO();
-                const dayLog = (this.state.attendance || {})[d] || {};
-                let pC = 0, hdC = 0, aC = 0, totW = 0;
-                document.getElementById('attTableBody').innerHTML = emps.map(e => {
-                    const r = dayLog[e.id] || { status: 'Not Marked', inTime: '09:00', outTime: '18:30', otSeconds: 0 };
-                    if (r.status === 'P') pC++; else if (r.status === 'HD') hdC++; else if (r.status === 'A') aC++;
-                    const base = r.status === 'P' ? e.wage : (r.status === 'HD' ? e.wage * 0.5 : 0);
-                    const otPay = ((r.otSeconds || 0) / 3600) * (e.wage / 8.5);
-                    totW += (base + otPay);
-                    return `<tr>
-                        <td class="p-3 font-black">${this.esc(e.name)} <span class="text-[10px] font-mono text-slate-500">(${this.esc(e.id)})</span></td>
-                        <td class="p-3 font-bold">${this.inr(e.wage)}</td>
-                        <td class="p-3 space-x-1">
-                            <button type="button" onclick="AppClient.setAtt('${e.id}','P')" class="px-2.5 py-1 rounded-lg font-black ${r.status==='P'?'bg-emerald-600 text-white':'bg-slate-100'}">P</button>
-                            <button type="button" onclick="AppClient.setAtt('${e.id}','HD')" class="px-2.5 py-1 rounded-lg font-black ${r.status==='HD'?'bg-amber-500 text-white':'bg-slate-100'}">HD</button>
-                            <button type="button" onclick="AppClient.setAtt('${e.id}','A')" class="px-2.5 py-1 rounded-lg font-black ${r.status==='A'?'bg-rose-600 text-white':'bg-slate-100'}">A</button>
-                        </td>
-                        <td class="p-3"><input type="time" value="${r.inTime || '09:00'}" onchange="AppClient.setAttTime('${e.id}', this.value, null)" class="border rounded px-1.5 py-1 font-bold"></td>
-                        <td class="p-3"><input type="time" value="${r.outTime || '18:30'}" onchange="AppClient.setAttTime('${e.id}', null, this.value)" class="border rounded px-1.5 py-1 font-bold"></td>
-                        <td class="p-3 font-mono font-bold text-indigo-700">${this.hms(r.otSeconds || 0)}</td>
-                        <td class="p-3 text-right font-black">${this.inr(base + otPay)}</td>
-                        <td class="p-3 text-center"><button type="button" onclick="AppClient.printEmpAttSlip('${e.id}')" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-900 font-extrabold">🧾 Slip</button></td>
-                    </tr>`;
-                }).join('') || `<tr><td colspan="8" class="p-6 text-center text-slate-400 font-bold">No workers registered.</td></tr>`;
-                document.getElementById('attDailyStats').innerHTML = `
-                    <div class="bg-white p-3 rounded-2xl border"><b>Total:</b> ${emps.length}</div>
-                    <div class="bg-emerald-50 p-3 rounded-2xl border text-emerald-900"><b>Present:</b> ${pC}</div>
-                    <div class="bg-amber-50 p-3 rounded-2xl border text-amber-900"><b>Half Day:</b> ${hdC}</div>
-                    <div class="bg-rose-50 p-3 rounded-2xl border text-rose-900"><b>Absent:</b> ${aC}</div>
-                    <div class="bg-slate-900 text-amber-400 p-3 rounded-2xl font-black">Total: ${this.inr(totW)}</div>
-                `;
-            }
-
             if (this.activeTab === 'staff') {
                 const q = (document.getElementById('staffSearchInput').value || '').toLowerCase();
                 const list = emps.filter(e => !q || e.name.toLowerCase().includes(q) || e.id.toLowerCase().includes(q) || (e.role || '').toLowerCase().includes(q));
@@ -1220,6 +1186,17 @@
             if (!this.state.attendance[d]) this.state.attendance[d] = {};
             const prev = this.state.attendance[d][empId] || { inTime: '09:00', outTime: '18:30', otSeconds: 0 };
             this.state.attendance[d][empId] = { ...prev, status, otSeconds: this.calcOt(prev.inTime, prev.outTime) };
+            await this.pushState();
+        },
+        async setAttTime(empId, newIn, newOut) {
+            const d = document.getElementById('attDateInput').value || this.todayISO();
+            if (!this.state.attendance) this.state.attendance = {};
+            if (!this.state.attendance[d]) this.state.attendance[d] = {};
+            const prev = this.state.attendance[d][empId] || { status: 'P', inTime: '09:00', outTime: '18:30', otSeconds: 0 };
+            const inTime = newIn !== null ? newIn : (prev.inTime || '09:00');
+            const outTime = newOut !== null ? newOut : (prev.outTime || '18:30');
+            const st = prev.status === 'Not Marked' ? 'P' : prev.status;
+            this.state.attendance[d][empId] = { ...prev, status: st, inTime, outTime, otSeconds: this.calcOt(inTime, outTime) };
             await this.pushState();
         },
         async punchWorker(empId, dir) {
